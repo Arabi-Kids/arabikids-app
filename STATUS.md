@@ -3,6 +3,7 @@
 Last updated: 2026-12-13
 
 ## Done recently
+- Recon of Lingokids (structure only, public pages): `replica/recon.md` and `replica/features.csv`, mapped to Arabic + Islamic topics. Help center and store listings could not be read.
 - Installed the Replica skill pack (11 skills, replica-recon to replica-deploy) into `.claude/skills`.
 - Installed Corey Haines' 53 marketing skills into `.claude/skills` (includes product-marketing and marketing-council). Restart Claude Code to load them.
 - Status tracking started. Nothing recorded yet.
@@ -17,6 +18,7 @@ Last updated: 2026-12-13
 - Waiting on Jimmy for an example kids app (name, link or screenshots) to model a similar section on. We will build our own version, not copy artwork or text.
 
 ## Next
+- Run /replica-architect on the Lingokids recon, or send current App Store / Play links or phone screenshots to fill the gaps.
 - Delete the two "Test" announcement rows (ids 26 and 27) from the admin send history.
 - Delete `PUSH-KEY-paste-then-delete.txt` from the project folder. It holds a private key and is not committed.
 - Native speaker check of the new Arabic and Malay stage text.

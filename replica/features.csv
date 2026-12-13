@@ -1,0 +1,33 @@
+feature,area,priority,original,clone,notes
+Kid profile with name birthdate avatar,profiles,must,yes,no,
+Age bands 2-3 / 3-5 / 5-8 drive content,curriculum,must,yes,no,
+Topics browse (letters duas salah surahs prophets adab etc),curriculum,must,yes,no,ArabiKids topics replace theirs
+Four sections: Games / Watch & Sing / Play Together / Lessons,curriculum,must,yes,no,existing letter stages go under Lessons
+Personalized home feed by age level and favourites,home,must,yes,no,
+Game activity player,activities,must,yes,no,partly exists (letter games)
+Video and song player,activities,must,yes,no,nasheeds and stories
+Short lesson player,activities,must,yes,no,partly exists (stages)
+Star per new activity,rewards,must,yes,no,
+5 stars unlock a sticker pack,rewards,must,yes,no,stickers exist; add pack logic
+Parental gate (birth year),parents,must,yes,no,
+Parents Area hub,parents,must,yes,no,admin exists; need parent-facing version
+Free tier with daily activity cap,payments,must,yes,no,decide cap
+Worlds built around our own characters,curriculum,should,yes,no,Hudi + new original characters
+Sticker album,rewards,should,yes,no,
+Progress Center (completed top subjects top skills),parents,should,yes,no,
+Screen-time limit per kid and per section,parents,should,yes,no,
+Section on/off switches,parents,should,yes,no,
+Up to 4 kid profiles on paid plan,profiles,should,yes,no,
+Paid plan monthly + yearly with 7-day trial,payments,should,yes,no,
+Interface in English Malay Arabic,i18n,should,yes,no,voice clips already in 3 languages
+Paywall on locked worlds and at daily cap,payments,should,yes,no,
+No ads no external links,trust,should,yes,no,
+Favorites (heart),activities,could,yes,no,
+Offline downloads,activities,could,yes,no,hard in a web app
+Two-player games,activities,could,yes,no,
+Free printables,marketing,could,yes,no,printables exist per stage
+Podcast / smart-speaker skill,channels,could,yes,no,
+Licensed worlds (Disney Sonic etc),content,skip,yes,skip,partner deals
+Their characters art songs shows and text,content,skip,yes,skip,their property - we make our own
+4000+ activity catalogue,content,skip,yes,skip,we write our own Arabic and Islamic content
+kidSAFE certification,trust,skip,yes,skip,must apply for our own
