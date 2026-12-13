@@ -3,6 +3,7 @@
 Last updated: 2026-12-13
 
 ## Done recently
+- 3 cartoon style options for the kid home (A storybook garden, B bubbly toy box, C adventure map) at `/dev/playlearn/opt-a|b|c`; screenshots in `replica/screens/options/`. Voice test: Gemini TTS read بَ بِ بُ correctly, current Azure voice dropped the short vowels; samples in `replica/voice-samples/`.
 - Design for the play-and-learn screens: tokens (`replica/design/`, `frontend/src/styles/tokens.css`), component specs, and a dev-only preview at `/dev/playlearn/:screen`. Before/after screenshots in `replica/screens/`. Found: white text on gold buttons fails contrast on the live site (2.68:1).
 - Architecture plan for the Lingokids-style structure: `replica/architecture.md` and migration `supabase/add_playlearn_structure.sql` (7 new tables, stars -> sticker packs, free daily cap, screen time). Tested on a local Postgres copy; NOT applied to live Supabase yet.
 - Recon of Lingokids (structure only, public pages): `replica/recon.md` and `replica/features.csv`, mapped to Arabic + Islamic topics. Help center and store listings could not be read.
@@ -15,6 +16,8 @@ Last updated: 2026-12-13
 - Hosting runs on Cloudflare Pages and Workers. The stray Worker `arabikids-app` is disconnected from GitHub but not deleted.
 
 ## In progress
+- Waiting on Jimmy to pick design option A, B or C (or a mix).
+- Gemini free plan: 10 voice clips/day per model and Lyria songs capped. Need billing on the Google AI Studio account to make the full voice library and songs.
 - Push notifications still reach 0 devices. Waiting for a test push and its "Push check:" line from the admin page.
 - Stage flow is checked in preview only. Still to check on the live site with a signed-in child: pass the test, get the sticker, unlock the next stage, get the certificate.
 - Waiting on Jimmy for an example kids app (name, link or screenshots) to model a similar section on. We will build our own version, not copy artwork or text.

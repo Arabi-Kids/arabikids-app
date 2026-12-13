@@ -3,6 +3,7 @@
 import { useParams, Link } from 'react-router-dom';
 import CharacterAvatar from '../components/characters/CharacterAvatar.jsx';
 import './playlearn.css';
+import { OPTION_SCREENS } from './PlayLearnOptions.jsx';
 
 const W = {
   letters: ['var(--ak-world-letters)', 'var(--ak-world-letters-ink)'],
@@ -275,7 +276,7 @@ function ScreenTime() {
   );
 }
 
-const SCREENS = { home: Home, worlds: Worlds, reward: Reward, stickers: Stickers, limit: Limit, gate: Gate, parents: Parents, screentime: ScreenTime };
+const SCREENS = { ...OPTION_SCREENS, home: Home, worlds: Worlds, reward: Reward, stickers: Stickers, limit: Limit, gate: Gate, parents: Parents, screentime: ScreenTime };
 
 export default function PlayLearnPreview() {
   const { screen = 'home' } = useParams();
