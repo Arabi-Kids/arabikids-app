@@ -3,6 +3,7 @@
 Last updated: 2026-12-13
 
 ## Done recently
+- Installed the Replica skill pack (11 skills, replica-recon to replica-deploy) into `.claude/skills`.
 - Installed Corey Haines' 53 marketing skills into `.claude/skills` (includes product-marketing and marketing-council). Restart Claude Code to load them.
 - Status tracking started. Nothing recorded yet.
 - 180 Hudi voice clips added: find-the-letter game in English, Malay and Arabic, plus short vowel sounds for letters 1-3. Clip tails trimmed (65caccf).
