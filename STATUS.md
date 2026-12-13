@@ -3,6 +3,7 @@
 Last updated: 2026-12-13
 
 ## Done recently
+- Installed Corey Haines' 53 marketing skills into `.claude/skills` (includes product-marketing and marketing-council). Restart Claude Code to load them.
 - Status tracking started. Nothing recorded yet.
 - 180 Hudi voice clips added: find-the-letter game in English, Malay and Arabic, plus short vowel sounds for letters 1-3. Clip tails trimmed (65caccf).
 - Interactive letters now run in 4 stages (letters 1-6, 7-14, 15-22, 23-28), each with exercises, a stage test (pass at 60%), printables and a certificate. The old course is now a separate "Older kids & adults" section (95e58d0).
