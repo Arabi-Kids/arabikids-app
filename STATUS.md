@@ -16,7 +16,7 @@ Last updated: 2026-12-13
 - Hosting runs on Cloudflare Pages and Workers. The stray Worker `arabikids-app` is disconnected from GitHub but not deleted.
 
 ## In progress
-- Waiting on Jimmy to pick design option A, B or C (or a mix).
+- Waiting on a pick of design option A, B or C (or a mix).
 - Gemini free plan: 10 voice clips/day per model and Lyria songs capped. Need billing on the Google AI Studio account to make the full voice library and songs.
 - Push notifications still reach 0 devices. Waiting for a test push and its "Push check:" line from the admin page.
 - Stage flow is checked in preview only. Still to check on the live site with a signed-in child: pass the test, get the sticker, unlock the next stage, get the certificate.
