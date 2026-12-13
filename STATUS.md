@@ -3,6 +3,7 @@
 Last updated: 2026-12-13
 
 ## Done recently
+- Design for the play-and-learn screens: tokens (`replica/design/`, `frontend/src/styles/tokens.css`), component specs, and a dev-only preview at `/dev/playlearn/:screen`. Before/after screenshots in `replica/screens/`. Found: white text on gold buttons fails contrast on the live site (2.68:1).
 - Architecture plan for the Lingokids-style structure: `replica/architecture.md` and migration `supabase/add_playlearn_structure.sql` (7 new tables, stars -> sticker packs, free daily cap, screen time). Tested on a local Postgres copy; NOT applied to live Supabase yet.
 - Recon of Lingokids (structure only, public pages): `replica/recon.md` and `replica/features.csv`, mapped to Arabic + Islamic topics. Help center and store listings could not be read.
 - Installed the Replica skill pack (11 skills, replica-recon to replica-deploy) into `.claude/skills`.
@@ -19,7 +20,7 @@ Last updated: 2026-12-13
 - Waiting on Jimmy for an example kids app (name, link or screenshots) to model a similar section on. We will build our own version, not copy artwork or text.
 
 ## Next
-- Apply `supabase/add_playlearn_structure.sql` to live Supabase (needs go-ahead), then /replica-design and the vertical slice (Letters World + stars + sticker packs).
+- Apply `supabase/add_playlearn_structure.sql` to live Supabase (needs go-ahead), then the vertical slice (Letters World + stars + sticker packs).
 - Decide the free daily cap (plan uses 5 activities a day).
 - Delete the two "Test" announcement rows (ids 26 and 27) from the admin send history.
 - Delete `PUSH-KEY-paste-then-delete.txt` from the project folder. It holds a private key and is not committed.
