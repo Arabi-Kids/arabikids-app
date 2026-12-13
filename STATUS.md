@@ -1,18 +1,31 @@
 # Status
 
-Last updated: 2026-11-16
+Last updated: 2026-12-13
 
 ## Done recently
 - Status tracking started. Nothing recorded yet.
+- 180 Hudi voice clips added: find-the-letter game in English, Malay and Arabic, plus short vowel sounds for letters 1-3. Clip tails trimmed (65caccf).
+- Interactive letters now run in 4 stages (letters 1-6, 7-14, 15-22, 23-28), each with exercises, a stage test (pass at 60%), printables and a certificate. The old course is now a separate "Older kids & adults" section (95e58d0).
+- Admin push notifications now show how many devices were found and any error text (19c41a1). Pages was redeployed with the new VAPID private key (cd6b6e3).
+- Hosting runs on Cloudflare Pages and Workers. The stray Worker `arabikids-app` is disconnected from GitHub but not deleted.
 
 ## In progress
-- (nothing recorded yet)
+- Push notifications still reach 0 devices. Waiting for a test push and its "Push check:" line from the admin page.
+- Stage flow is checked in preview only. Still to check on the live site with a signed-in child: pass the test, get the sticker, unlock the next stage, get the certificate.
+- Waiting on Jimmy for an example kids app (name, link or screenshots) to model a similar section on. We will build our own version, not copy artwork or text.
 
 ## Next
-- (nothing recorded yet)
+- Delete the two "Test" announcement rows (ids 26 and 27) from the admin send history.
+- Delete `PUSH-KEY-paste-then-delete.txt` from the project folder. It holds a private key and is not committed.
+- Native speaker check of the new Arabic and Malay stage text.
+- Decide whether children who have not passed Stage 1 should keep access to letters 7-28. They are locked for now.
+- Paused: SEO phases 1 and 2. Needs the GA4 Measurement ID and Jimmy's go-ahead.
 
 ## Decisions
-- (none recorded yet)
+- Letters are grouped into 4 stages. A stage test passes at 60%.
+- Hosting moved from Netlify to Cloudflare Pages. Scheduled jobs run in the `arabikids-scheduled` Worker.
+- Older kids and adults get their own calmer section, separate from the interactive kids section.
+- We never copy another app's artwork, characters, sounds, text or exact designs.
 
 ## Agents
 - (none)
