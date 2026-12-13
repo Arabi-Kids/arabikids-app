@@ -16,8 +16,8 @@ Last updated: 2026-12-13
 - Hosting runs on Cloudflare Pages and Workers. The stray Worker `arabikids-app` is disconnected from GitHub but not deleted.
 
 ## In progress
-- Waiting on a pick of design option A, B or C (or a mix).
-- Gemini free plan: 10 voice clips/day per model and Lyria songs capped. Need billing on the Google AI Studio account to make the full voice library and songs.
+- Design B (bubbly toy box) chosen. ON HOLD: do not start building until told.
+- Voices: Gemini free plan only (no billing). Make clips a little at a time, about 10 a day per model.
 - Push notifications still reach 0 devices. Waiting for a test push and its "Push check:" line from the admin page.
 - Stage flow is checked in preview only. Still to check on the live site with a signed-in child: pass the test, get the sticker, unlock the next stage, get the certificate.
 - Waiting on Jimmy for an example kids app (name, link or screenshots) to model a similar section on. We will build our own version, not copy artwork or text.
@@ -32,6 +32,8 @@ Last updated: 2026-12-13
 - Paused: SEO phases 1 and 2. Needs the GA4 Measurement ID and Jimmy's go-ahead.
 
 ## Decisions
+- Kid app style: Design B, bubbly toy box (`/dev/playlearn/opt-b`).
+- Voices from Gemini TTS on the free plan, made in small daily batches. No paid billing.
 - Letters are grouped into 4 stages. A stage test passes at 60%.
 - Hosting moved from Netlify to Cloudflare Pages. Scheduled jobs run in the `arabikids-scheduled` Worker.
 - Older kids and adults get their own calmer section, separate from the interactive kids section.
