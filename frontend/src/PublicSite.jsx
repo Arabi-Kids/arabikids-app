@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { LanguageProvider } from './context/LanguageContext.jsx';
 import { ActiveChildProvider } from './context/ActiveChildContext.jsx';
@@ -44,6 +44,15 @@ import Account from './pages/Account.jsx';
 import Privacy from './pages/Privacy.jsx';
 import Terms from './pages/Terms.jsx';
 import NotFound from './pages/NotFound.jsx';
+import KidHome from './pages/kid/KidHome.jsx';
+
+// Kid screens (Design B) are full-screen: no site navbar or footer.
+function useKidScreen() {
+  return useLocation().pathname.startsWith('/play');
+}
+function SiteChrome({ children }) {
+  return useKidScreen() ? null : children;
+}
 
 export default function PublicSite() {
   return (
@@ -51,10 +60,11 @@ export default function PublicSite() {
       <LanguageProvider>
       <ActiveChildProvider>
         <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
-          <Navbar />
+          <SiteChrome><Navbar /></SiteChrome>
           <main style={{ flex: 1 }}>
             <Routes>
               <Route path="/" element={<Home />} />
+              <Route path="/play" element={<KidHome />} />
               <Route path="/how-it-works" element={<HowItWorks />} />
               <Route path="/pricing" element={<Pricing />} />
               <Route path="/checkout" element={<CheckoutStatus />} />
@@ -217,7 +227,7 @@ export default function PublicSite() {
               <Route path="*" element={<NotFound />} />
             </Routes>
           </main>
-          <Footer />
+          <SiteChrome><Footer /></SiteChrome>
           <AddToHomeScreen />
           <SessionPacingReminder />
         </div>

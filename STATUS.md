@@ -1,8 +1,9 @@
 # Status
 
-Last updated: 2026-12-13
+Last updated: 2026-12-16
 
 ## Done recently
+- Design B build, step 1: real kid home at `/play` (full screen, no site menu). Uses real letters and progress: "Play with Hudi" opens the next unfinished letter, 4 big tiles (Play, Sing, Together = soon, Learn) with speaker buttons, "Today's games" bubbles with done stars and locks. Theme in `frontend/src/styles/toybox.css`. Stars are a stand-in (completed letters, 0-5) until the migration is applied. Screenshot: `replica/screens/build/1-kid-home.png`.
 - 3 cartoon style options for the kid home (A storybook garden, B bubbly toy box, C adventure map) at `/dev/playlearn/opt-a|b|c`; screenshots in `replica/screens/options/`. Voice test: Gemini TTS read بَ بِ بُ correctly, current Azure voice dropped the short vowels; samples in `replica/voice-samples/`.
 - Design for the play-and-learn screens: tokens (`replica/design/`, `frontend/src/styles/tokens.css`), component specs, and a dev-only preview at `/dev/playlearn/:screen`. Before/after screenshots in `replica/screens/`. Found: white text on gold buttons fails contrast on the live site (2.68:1).
 - Architecture plan for the Lingokids-style structure: `replica/architecture.md` and migration `supabase/add_playlearn_structure.sql` (7 new tables, stars -> sticker packs, free daily cap, screen time). Tested on a local Postgres copy; NOT applied to live Supabase yet.
@@ -16,7 +17,7 @@ Last updated: 2026-12-13
 - Hosting runs on Cloudflare Pages and Workers. The stray Worker `arabikids-app` is disconnected from GitHub but not deleted.
 
 ## In progress
-- Design B (bubbly toy box) chosen. ON HOLD: do not start building until told.
+- Design B build, bit by bit with screenshots. Done: kid home (`/play`). Next: letters screen in Design B. Not linked from the site menu yet.
 - Voices: Gemini free plan only (no billing). Make clips a little at a time, about 10 a day per model.
 - Push notifications still reach 0 devices. Waiting for a test push and its "Push check:" line from the admin page.
 - Stage flow is checked in preview only. Still to check on the live site with a signed-in child: pass the test, get the sticker, unlock the next stage, get the certificate.
@@ -41,3 +42,5 @@ Last updated: 2026-12-13
 
 ## Agents
 - (none)
+
+Note: previews of letter screens need `frontend/src/dev/contentFixture.json` (gitignored). The real content pack is not in the repo; a 28-letter stand-in can be made for screenshots.
