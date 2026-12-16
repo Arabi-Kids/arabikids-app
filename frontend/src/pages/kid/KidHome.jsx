@@ -62,7 +62,7 @@ export default function KidHome() {
 
   const tiles = [
     { key: 'play', label: c.play, to: '/play/letters', c: 'var(--tb-pink)', d: 'var(--tb-pink-d)', glyph: <span lang="ar">ب</span> },
-    { key: 'sing', label: c.sing, to: next ? `/lessons/letters/${next.orderIndex}` : '/lessons/letters', c: 'var(--tb-gold)', d: 'var(--tb-gold-d)', glyph: <NoteIcon className="" /> },
+    { key: 'sing', label: c.sing, to: next ? `/play/letters/${next.orderIndex}` : '/play/letters', c: 'var(--tb-gold)', d: 'var(--tb-gold-d)', glyph: <NoteIcon className="" /> },
     { key: 'together', label: c.together, to: null, c: 'var(--tb-teal)', d: 'var(--tb-teal-d)', glyph: <FriendsIcon /> },
     { key: 'learn', label: c.learn, to: '/lessons/practical', c: 'var(--tb-violet)', d: 'var(--tb-violet-d)', glyph: <span lang="ar">أ</span> },
   ];
@@ -85,7 +85,7 @@ export default function KidHome() {
         <button type="button" onClick={() => speakInLanguage(c.hi(name), language)} aria-label={c.hi(name)} style={{ background: 'none', border: 0, padding: 0 }}>
           <CharacterAvatar id="hudi" state="cheer" size={124} />
         </button>
-        <Link to={next ? `/lessons/letters/${next.orderIndex}` : '/lessons/letters'} className="tb-play" onClick={playTap}>
+        <Link to={next ? `/play/letters/${next.orderIndex}` : '/play/letters'} className="tb-play" onClick={playTap}>
           <span className="tb-play-dot"><PlayIcon /></span>
           <span>{c.playWith}{next && <small>{next.sublabel ?? c.letter(next.orderIndex)}</small>}</span>
         </Link>
@@ -117,7 +117,7 @@ export default function KidHome() {
           return (
             <div key={l.id}>
               <Link
-                to={open ? `/lessons/letters/${l.orderIndex}` : '/pricing'}
+                to={open ? `/play/letters/${l.orderIndex}` : '/pricing'}
                 className="tb-bubble tb-press"
                 style={{ '--c': BUBBLE_COLORS[i % 4] }}
                 aria-label={`${c.letter(l.orderIndex)} ${l.sublabel ?? ''}`}
@@ -132,7 +132,7 @@ export default function KidHome() {
         })}
         {next && (
           <div>
-            <Link to={`/lessons/letters/${next.orderIndex}`} className="tb-bubble tb-press" style={{ '--c': BUBBLE_COLORS[3] }} aria-label={`${c.song} ${next.sublabel ?? ''}`}>
+            <Link to={`/play/letters/${next.orderIndex}`} className="tb-bubble tb-press" style={{ '--c': BUBBLE_COLORS[3] }} aria-label={`${c.song} ${next.sublabel ?? ''}`}>
               <NoteIcon />
             </Link>
             <span className="tb-cap">{c.song}</span>

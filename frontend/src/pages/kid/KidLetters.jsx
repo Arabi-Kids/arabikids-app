@@ -77,7 +77,7 @@ export default function KidLetters() {
                 return (
                   <Link
                     key={l.id}
-                    to={canPlay ? `/lessons/letters/${l.orderIndex}` : open ? '/pricing' : '#'}
+                    to={canPlay ? `/play/letters/${l.orderIndex}` : open ? '/pricing' : '#'}
                     onClick={(e) => (canPlay ? playTap() : !open && e.preventDefault())}
                     className={`tb-letter tb-press${done.has(l.id) ? ' is-done' : ''}`}
                     aria-label={`${l.sublabel ?? ''} ${l.orderIndex}`}
