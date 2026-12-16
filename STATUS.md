@@ -3,6 +3,7 @@
 Last updated: 2026-12-16
 
 ## Done recently
+- Design B step 2: letters screen at `/play/letters`. 4 coloured stage trays of letter tiles, progress bar, done stars, small lock badges on locked letters, "Play the test!" button when a stage is finished. The home "Play" tile now opens it. Screenshot: `replica/screens/build/2-kid-letters.png`.
 - Design B build, step 1: real kid home at `/play` (full screen, no site menu). Uses real letters and progress: "Play with Hudi" opens the next unfinished letter, 4 big tiles (Play, Sing, Together = soon, Learn) with speaker buttons, "Today's games" bubbles with done stars and locks. Theme in `frontend/src/styles/toybox.css`. Stars are a stand-in (completed letters, 0-5) until the migration is applied. Screenshot: `replica/screens/build/1-kid-home.png`.
 - 3 cartoon style options for the kid home (A storybook garden, B bubbly toy box, C adventure map) at `/dev/playlearn/opt-a|b|c`; screenshots in `replica/screens/options/`. Voice test: Gemini TTS read بَ بِ بُ correctly, current Azure voice dropped the short vowels; samples in `replica/voice-samples/`.
 - Design for the play-and-learn screens: tokens (`replica/design/`, `frontend/src/styles/tokens.css`), component specs, and a dev-only preview at `/dev/playlearn/:screen`. Before/after screenshots in `replica/screens/`. Found: white text on gold buttons fails contrast on the live site (2.68:1).
@@ -17,7 +18,7 @@ Last updated: 2026-12-16
 - Hosting runs on Cloudflare Pages and Workers. The stray Worker `arabikids-app` is disconnected from GitHub but not deleted.
 
 ## In progress
-- Design B build, bit by bit with screenshots. Done: kid home (`/play`). Next: letters screen in Design B. Not linked from the site menu yet.
+- Design B build, bit by bit with screenshots. Done: kid home (`/play`), letters (`/play/letters`). Next: the single-letter play screen in Design B, then voices. Not linked from the site menu yet.
 - Voices: Gemini free plan only (no billing). Make clips a little at a time, about 10 a day per model.
 - Push notifications still reach 0 devices. Waiting for a test push and its "Push check:" line from the admin page.
 - Stage flow is checked in preview only. Still to check on the live site with a signed-in child: pass the test, get the sticker, unlock the next stage, get the certificate.

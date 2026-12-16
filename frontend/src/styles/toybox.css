@@ -86,3 +86,29 @@
 .tb-cap { display: block; text-align: center; font-size: 14px; font-weight: 600; margin-top: 8px; text-shadow: 0 2px 0 rgba(43,35,64,.3); }
 
 .tb-loading { display: grid; place-items: center; min-height: 60vh; font-size: 22px; }
+
+/* ---- Letters screen (/play/letters) ---- */
+.tb-title { flex: 1; text-align: center; margin: 0; font: 700 32px 'Fredoka', sans-serif; text-shadow: 0 4px 0 rgba(43,35,64,.4); }
+.tb-guide { display: flex; align-items: center; gap: 8px; margin: 10px 0 6px; }
+.tb-bubbletalk { position: relative; flex: 1; margin: 0; background: #fff; color: var(--tb-ink); border: 4px solid var(--tb-ink); border-radius: 22px; padding: 10px 14px; font-size: 18px; font-weight: 600; line-height: 1.2; }
+.tb-bubbletalk::before { content: ''; position: absolute; inset-inline-start: -14px; top: 50%; translate: 0 -50%; border: 10px solid transparent; border-inline-end-color: var(--tb-ink); }
+.tb-tray { margin-top: 18px; background: var(--c); border: 4px solid var(--tb-ink); border-radius: 30px; box-shadow: 0 8px 0 var(--tb-ink), inset 0 -10px 0 var(--d), inset 0 8px 0 #ffffff55; padding: 12px 12px 20px; }
+.tb-tray.is-locked { filter: saturate(.45) brightness(.95); }
+.tb-tray-head { display: flex; align-items: center; gap: 10px; }
+.tb-tray-no { width: 40px; height: 40px; flex: none; border-radius: 50%; background: #fff; color: var(--tb-ink); border: 3px solid var(--tb-ink); display: grid; place-items: center; font-weight: 700; font-size: 22px; }
+.tb-tray-name { flex: 1; font-size: 22px; font-weight: 700; text-shadow: 0 3px 0 var(--d); }
+.tb-chip { display: inline-flex; align-items: center; gap: 4px; background: #fff; color: var(--tb-ink); border: 3px solid var(--tb-ink); border-radius: 999px; padding: 2px 10px 2px 4px; font-weight: 700; font-size: 14px; }
+.tb-chip-star { width: 22px; height: 22px; }
+.tb-meter { height: 14px; margin: 10px 2px 12px; background: rgba(43,35,64,.25); border: 3px solid var(--tb-ink); border-radius: 999px; overflow: hidden; }
+.tb-meter span { display: block; height: 100%; background: var(--tb-yellow); border-radius: 999px; }
+.tb-letters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.tb-letter { position: relative; aspect-ratio: 1; border-radius: 22px; background: #fff; color: var(--tb-ink); display: grid; place-items: center; text-decoration: none; box-shadow: 0 5px 0 var(--tb-ink), inset 0 -6px 0 #e6e0f5; }
+.tb-letter:active { box-shadow: 0 1px 0 var(--tb-ink), inset 0 -6px 0 #e6e0f5; }
+.tb-letter [lang='ar'] { font-size: clamp(30px, 9vw, 42px); line-height: 1; }
+.tb-letter.is-done { background: #fff6cc; }
+.tb-letter .tb-lockbadge { inset: auto; right: -8px; top: -8px; width: 30px; height: 30px; border-radius: 50%; background: var(--tb-ink); }
+.tb-letter .tb-lockbadge svg { width: 18px; height: 18px; }
+.tb-letter[aria-disabled] [lang='ar'] { opacity: .45; }
+.tb-letter[aria-disabled] { cursor: default; }
+.tb-tray-note { display: block; margin: 12px 0 0; text-align: center; font-weight: 700; font-size: 16px; color: #fff; text-shadow: 0 2px 0 var(--d); }
+.tb-test { display: block; margin-top: 16px; text-align: center; background: var(--tb-yellow); color: var(--tb-ink); border-radius: 22px; padding: 12px; font-size: 22px; font-weight: 700; text-decoration: none; box-shadow: 0 6px 0 var(--tb-ink), inset 0 -6px 0 var(--tb-yellow-d); }

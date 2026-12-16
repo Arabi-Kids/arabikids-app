@@ -61,7 +61,7 @@ export default function KidHome() {
   const name = activeChild?.name?.split(' ')[0];
 
   const tiles = [
-    { key: 'play', label: c.play, to: '/lessons/letters', c: 'var(--tb-pink)', d: 'var(--tb-pink-d)', glyph: <span lang="ar">ب</span> },
+    { key: 'play', label: c.play, to: '/play/letters', c: 'var(--tb-pink)', d: 'var(--tb-pink-d)', glyph: <span lang="ar">ب</span> },
     { key: 'sing', label: c.sing, to: next ? `/lessons/letters/${next.orderIndex}` : '/lessons/letters', c: 'var(--tb-gold)', d: 'var(--tb-gold-d)', glyph: <NoteIcon className="" /> },
     { key: 'together', label: c.together, to: null, c: 'var(--tb-teal)', d: 'var(--tb-teal-d)', glyph: <FriendsIcon /> },
     { key: 'learn', label: c.learn, to: '/lessons/practical', c: 'var(--tb-violet)', d: 'var(--tb-violet-d)', glyph: <span lang="ar">أ</span> },

@@ -45,6 +45,7 @@ import Privacy from './pages/Privacy.jsx';
 import Terms from './pages/Terms.jsx';
 import NotFound from './pages/NotFound.jsx';
 import KidHome from './pages/kid/KidHome.jsx';
+import KidLetters from './pages/kid/KidLetters.jsx';
 
 // Kid screens (Design B) are full-screen: no site navbar or footer.
 function useKidScreen() {
@@ -65,6 +66,7 @@ export default function PublicSite() {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/play" element={<KidHome />} />
+              <Route path="/play/letters" element={<KidLetters />} />
               <Route path="/how-it-works" element={<HowItWorks />} />
               <Route path="/pricing" element={<Pricing />} />
               <Route path="/checkout" element={<CheckoutStatus />} />
