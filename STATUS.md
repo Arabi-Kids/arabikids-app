@@ -1,8 +1,10 @@
 # Status
 
-Last updated: 2026-12-16
+Last updated: 2026-12-17
 
 ## Done recently
+- Design B letter screen now has the full syllabus of the classic lesson (nothing lost): Hello (Hudi intro), Meet, Sounds (fatha/kasra/damma), Chant, In words (start/middle/end), Sentence, Trace, Say (microphone), Find, Match (every 3rd letter), Sing, then the star. Stops with no content are skipped. Step dots + "Sounds 3/11" label. Older shared widgets restyled inside kid screens. Screenshots: `replica/screens/build/letter-full/` and `8-letter-all-stops.png`.
+- Voices: decided to finish all screens first, then add voices at the end.
 - Design B step 3: single-letter screen at `/play/letters/:no`. 4 stops one at a time (Meet: big letter + picture word with speakers; Trace; Find the letter game; Sing the letter song), step dots turn into stars, then a "You earned a star!" screen (saves the letter as done + sticker, same as the classic lesson) with Next letter / Play again. Home and letters screens now open it. The classic full lesson stays at `/lessons/letters/:no`. `FindLetterGame` got an optional `variant="toybox"` look. Screenshots: `replica/screens/build/3-7`.
 - Design B step 2: letters screen at `/play/letters`. 4 coloured stage trays of letter tiles, progress bar, done stars, small lock badges on locked letters, "Play the test!" button when a stage is finished. The home "Play" tile now opens it. Screenshot: `replica/screens/build/2-kid-letters.png`.
 - Design B build, step 1: real kid home at `/play` (full screen, no site menu). Uses real letters and progress: "Play with Hudi" opens the next unfinished letter, 4 big tiles (Play, Sing, Together = soon, Learn) with speaker buttons, "Today's games" bubbles with done stars and locks. Theme in `frontend/src/styles/toybox.css`. Stars are a stand-in (completed letters, 0-5) until the migration is applied. Screenshot: `replica/screens/build/1-kid-home.png`.
@@ -19,7 +21,7 @@ Last updated: 2026-12-16
 - Hosting runs on Cloudflare Pages and Workers. The stray Worker `arabikids-app` is disconnected from GitHub but not deleted.
 
 ## In progress
-- Design B build, bit by bit with screenshots. Done: kid home (`/play`), letters (`/play/letters`), one letter (`/play/letters/:no`). Next: voices (Gemini free plan), then stage test in Design B. Not linked from the site menu yet.
+- Design B build, bit by bit with screenshots. Done: kid home (`/play`), letters (`/play/letters`), one letter (`/play/letters/:no`). Next: stage test in Design B, then Islamic topics. Voices last (Gemini free plan). Not linked from the site menu yet.
 - Voices: Gemini free plan only (no billing). Make clips a little at a time, about 10 a day per model.
 - Push notifications still reach 0 devices. Waiting for a test push and its "Push check:" line from the admin page.
 - Stage flow is checked in preview only. Still to check on the live site with a signed-in child: pass the test, get the sticker, unlock the next stage, get the certificate.

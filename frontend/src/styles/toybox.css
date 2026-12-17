@@ -155,3 +155,38 @@
 .tb-hearagain { display: inline-block; margin-bottom: 12px; padding: 8px 18px; font-size: 16px; }
 .tb-find .speech-bubble, .tb-find [class*='bubble'] { border-color: var(--tb-ink) !important; }
 .tb-canvas canvas { border-color: var(--tb-ink) !important; border-width: 3px !important; border-radius: 18px !important; }
+
+/* Step dots (many stops) + extra stop layouts */
+.tb-dots { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin: 14px 0 4px; padding: 0; }
+.tb-dots li { width: 24px; height: 24px; border-radius: 50%; background: #ffffffaa; border: 3px solid var(--tb-ink); display: grid; place-items: center; }
+.tb-dots li.is-done { background: #fff; }
+.tb-dots li.is-now { background: var(--c); transform: scale(1.3); box-shadow: 0 3px 0 var(--tb-ink); }
+.tb-dotstar { width: 20px; height: 20px; }
+.tb-steplabel-now { text-align: center; margin: 6px 0 12px; font-size: 18px; }
+.tb-help-sm { font-size: 16px; }
+.tb-block { display: block; }
+.tb-grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: 100%; }
+.tb-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; background: #fff; color: var(--tb-ink); border-radius: 22px; padding: 10px 4px 12px; }
+.tb-card-ar { font-size: 46px; line-height: 1.6; }
+.tb-card-word { font-size: 28px; line-height: 1.5; }
+.tb-card-say { font-size: 15px; font-weight: 700; }
+.tb-card-tag { font-size: 12px; font-weight: 700; background: var(--tb-ink); color: #fff; border-radius: 999px; padding: 2px 8px; }
+.tb-hl { color: #ff3d7f; }
+.tb-hear-sm { width: 30px; height: 30px; top: -8px; right: -8px; border-width: 3px; }
+.tb-hear-sm svg { width: 16px; height: 16px; }
+.tb-emoji-sm { font-size: 52px; }
+.tb-pictext { width: 64px; height: 64px; border-radius: 50%; background: #efeaff; display: grid; place-items: center; font-size: 12px; font-weight: 700; padding: 4px; text-align: center; }
+.tb-pic-center { justify-content: center; padding: 8px 12px; }
+.tb-pic-col { flex-direction: column; text-align: center; padding: 12px 12px 16px; }
+.tb-pic.is-bouncing > :first-child { animation: tb-bob .6s ease-in-out infinite; }
+.tb-sentence { font-size: 38px; line-height: 1.6; }
+.tb-chantbox { align-items: center; gap: 8px; }
+.tb-sing:disabled { opacity: .7; }
+
+/* Shared site widgets (intro, pronunciation, match game) inside kid screens */
+.tb .btn { font-family: 'Fredoka', sans-serif; font-weight: 700; border: 3px solid var(--tb-ink); border-radius: 18px; box-shadow: 0 4px 0 var(--tb-ink); background: #fff; color: var(--tb-ink); }
+.tb .btn-primary, .tb .btn-gold { background: var(--tb-yellow); color: var(--tb-ink); }
+.tb .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--tb-ink); }
+.tb .card { background: #fff; box-shadow: none; border: 0; }
+.tb .badge { font-family: 'Fredoka', sans-serif; border: 2px solid var(--tb-ink); }
+.tb-block button:not(.tb-press):not(.btn) { border-color: var(--tb-ink) !important; border-width: 3px !important; border-radius: 18px !important; box-shadow: 0 4px 0 var(--tb-ink) !important; font-family: 'Fredoka', sans-serif; }
