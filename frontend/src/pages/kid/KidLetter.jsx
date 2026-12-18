@@ -3,7 +3,7 @@
 // Hello -> Meet -> Vowels -> Chant -> Positions -> Sentence -> Trace -> Say -> Find
 // -> Match (every 3rd letter) -> Sing, then a star. Stops without content are skipped.
 import { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import CharacterAvatar from '../../components/characters/CharacterAvatar.jsx';
 import CharacterIntro from '../../components/characters/CharacterIntro.jsx';
 import SpeechBubble, { useWordHighlight } from '../../components/characters/SpeechBubble.jsx';
@@ -32,6 +32,7 @@ import { characterName } from '../../lib/characters.config.js';
 import { letterSongUrl } from '../../lib/letterSongs.js';
 import { duckMusic, unduckMusic } from '../../lib/music.js';
 import { playTap, playCelebration } from '../../lib/sounds.js';
+import { clearMissed } from '../../lib/missedLetters.js';
 import '../../styles/toybox.css';
 
 const COUNT = 28;
@@ -42,19 +43,19 @@ const COPY = {
     hello: 'Hello', meet: 'Meet', vowels: 'Sounds', chant: 'Chant', positions: 'In words', sentence: 'Sentence', trace: 'Trace', say: 'Say', find: 'Find', match: 'Match', sing: 'Sing',
     next: 'Next', back: 'Back', tapLetter: 'Tap me to hear my name!', hearAgain: 'Hear Hudi again', traceHelp: 'Draw over me with your finger!', sayHelp: 'Listen, then say it out loud!',
     singHelp: 'Sing my song with Hudi!', play: 'Play song', stop: 'Stop', done: 'You earned a star!', nextLetter: 'Next letter', again: 'Play again', letters: 'All letters',
-    locked: 'This letter needs a plan. Ask a grown-up!', plan: 'For grown-ups', loading: '…',
+    locked: 'This letter needs a plan. Ask a grown-up!', plan: 'For grown-ups', loading: '…', home: 'Home', fullLesson: 'Play the whole letter',
   },
   ms: {
     hello: 'Hai', meet: 'Kenal', vowels: 'Bunyi', chant: 'Lagukan', positions: 'Dalam kata', sentence: 'Ayat', trace: 'Surih', say: 'Sebut', find: 'Cari', match: 'Padan', sing: 'Nyanyi',
     next: 'Seterusnya', back: 'Kembali', tapLetter: 'Tekan saya untuk dengar nama saya!', hearAgain: 'Dengar Hudi lagi', traceHelp: 'Lukis atas saya dengan jari!', sayHelp: 'Dengar, kemudian sebut dengan kuat!',
     singHelp: 'Nyanyi lagu saya bersama Hudi!', play: 'Main lagu', stop: 'Henti', done: 'Kamu dapat bintang!', nextLetter: 'Huruf seterusnya', again: 'Main lagi', letters: 'Semua huruf',
-    locked: 'Huruf ini perlukan pelan. Tanya orang dewasa!', plan: 'Untuk orang dewasa', loading: '…',
+    locked: 'Huruf ini perlukan pelan. Tanya orang dewasa!', plan: 'Untuk orang dewasa', loading: '…', home: 'Laman utama', fullLesson: 'Main seluruh huruf',
   },
   ar: {
     hello: 'مرحبًا', meet: 'تعرَّف', vowels: 'الحركات', chant: 'ردِّد', positions: 'في الكلمات', sentence: 'جملة', trace: 'ارسم', say: 'انطق', find: 'ابحث', match: 'طابِق', sing: 'غنِّ',
     next: 'التالي', back: 'رجوع', tapLetter: 'اضغط عليّ لتسمع اسمي!', hearAgain: 'اسمع هُدهُد مرة أخرى', traceHelp: 'ارسمني بإصبعك!', sayHelp: 'استمع ثم انطقها بصوت عالٍ!',
     singHelp: 'غنِّ أنشودتي مع هُدهُد!', play: 'شغّل الأنشودة', stop: 'إيقاف', done: 'ربحت نجمة!', nextLetter: 'الحرف التالي', again: 'العب مرة أخرى', letters: 'كل الحروف',
-    locked: 'هذا الحرف يحتاج اشتراكًا. اسأل أحد الكبار!', plan: 'للكبار', loading: '…',
+    locked: 'هذا الحرف يحتاج اشتراكًا. اسأل أحد الكبار!', plan: 'للكبار', loading: '…', home: 'الرئيسية', fullLesson: 'العب الحرف كاملًا',
   },
 };
 const STOP_COLORS = ['var(--tb-pink)', 'var(--tb-sky)', 'var(--tb-green)', 'var(--tb-gold)', 'var(--tb-violet)', 'var(--tb-orange)', 'var(--tb-teal)'];
@@ -102,6 +103,9 @@ function SongPlayer({ src, c }) {
 
 export default function KidLetter() {
   const { letterNo } = useParams();
+  // ?stop=find|trace|vowels|sing|... plays just that one stop (a short feed card), then a star.
+  const [params] = useSearchParams();
+  const single = params.get('stop');
   const navigate = useNavigate();
   const { isPaid, isAdmin } = useAuth();
   const { activeChild } = useActiveChild();
@@ -202,6 +206,11 @@ export default function KidLetter() {
   async function finish() {
     setFinished(true);
     playCelebration();
+    if (isSingle) {
+      // A short feed activity: a star, but the letter is only "done" after the whole lesson.
+      if (single === 'find') clearMissed(activeChild?.id, letterId);
+      return;
+    }
     if (!activeChild) return;
     await completeContentItem({ childId: activeChild.id, itemId: letterId }).catch(() => {});
     awardSticker(activeChild.id, `letter-${letterId}`).catch(() => {});
@@ -259,6 +268,8 @@ export default function KidLetter() {
     gateItems.length >= 2 && 'match',
     song && 'sing',
   ].filter(Boolean);
+  if (single && stops.includes(single)) stops.splice(0, stops.length, single);
+  const isSingle = stops.length === 1 && stops[0] === single;
   const cur = stops[step];
   const last = step === stops.length - 1;
   const canNext = cur !== 'find' || found;
@@ -274,10 +285,18 @@ export default function KidLetter() {
           <CharacterAvatar id="hudi" state="cheer" size={150} />
           <p className="tb-wintext">{c.done}</p>
         </div>
-        {n < COUNT && <Link to={`/play/letters/${n + 1}`} className="tb-test tb-press" onClick={playTap}>{c.nextLetter}</Link>}
+        {isSingle ? (
+          <Link to="/play" className="tb-test tb-press" onClick={playTap}>{c.home}</Link>
+        ) : (
+          n < COUNT && <Link to={`/play/letters/${n + 1}`} className="tb-test tb-press" onClick={playTap}>{c.nextLetter}</Link>
+        )}
         <div className="tb-two">
           <button type="button" className="tb-ghost tb-press" onClick={() => { setFinished(false); setStep(0); setFound(false); }}>{c.again}</button>
-          <Link to="/play/letters" className="tb-ghost tb-press">{c.letters}</Link>
+          {isSingle ? (
+            <Link to={`/play/letters/${n}`} className="tb-ghost tb-press">{c.fullLesson}</Link>
+          ) : (
+            <Link to="/play/letters" className="tb-ghost tb-press">{c.letters}</Link>
+          )}
         </div>
       </div>
     );
@@ -287,14 +306,14 @@ export default function KidLetter() {
     <div className="tb" dir={language === 'ar' ? 'rtl' : 'ltr'}>
       {top(name)}
 
-      <ol className="tb-dots" aria-label={`${step + 1} / ${stops.length}`}>
+      {!isSingle && <ol className="tb-dots" aria-label={`${step + 1} / ${stops.length}`}>
         {stops.map((s, i) => (
           <li key={s} className={i < step ? 'is-done' : i === step ? 'is-now' : ''} style={{ '--c': STOP_COLORS[i % STOP_COLORS.length] }}>
             {i < step ? <StarIcon on className="tb-dotstar" /> : null}
           </li>
         ))}
-      </ol>
-      <p className="tb-steplabel tb-steplabel-now">{c[cur]} · {step + 1}/{stops.length}</p>
+      </ol>}
+      <p className="tb-steplabel tb-steplabel-now">{isSingle ? c[cur] : `${c[cur]} · ${step + 1}/${stops.length}`}</p>
 
       <div className="tb-stage" style={{ '--c': color }}>
         {cur === 'hello' && (

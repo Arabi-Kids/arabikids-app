@@ -213,3 +213,14 @@
 .tb-playlist-row { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
 .tb-playlist-chip { width: 36px; height: 36px; border-radius: 50%; background: #ffffff88; color: var(--tb-ink); border: 3px solid var(--tb-ink); display: grid; place-items: center; font-size: 20px; }
 .tb-playlist-chip.is-on { background: var(--tb-yellow); transform: scale(1.15); }
+
+/* Today's feed on the kid home */
+.tb-feed { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.tb-fcard { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 8px 10px; border-radius: 26px; background: var(--c); color: #fff; text-decoration: none; box-shadow: 0 6px 0 var(--tb-ink), inset 0 -8px 0 rgba(0,0,0,.15), inset 0 8px 0 #ffffff55; }
+.tb-fcard:active { box-shadow: 0 1px 0 var(--tb-ink), inset 0 -8px 0 rgba(0,0,0,.15), inset 0 8px 0 #ffffff55; }
+.tb-fart { width: 76px; height: 76px; border-radius: 50%; background: #fff; color: var(--tb-ink); border: 3px solid var(--tb-ink); display: grid; place-items: center; overflow: hidden; }
+.tb-fart [lang='ar'] { font-size: 44px; line-height: 1; }
+.tb-fart svg { width: 40px; height: 40px; color: var(--tb-purple); }
+.tb-flabel { font-size: 19px; font-weight: 700; text-shadow: 0 2px 0 rgba(43,35,64,.35); margin-top: 4px; }
+.tb-fmin { font-size: 13px; font-weight: 700; background: rgba(43,35,64,.3); border-radius: 999px; padding: 1px 8px; }
+.tb-fbadge { position: absolute; top: -8px; inset-inline-start: -4px; background: #fff; color: var(--tb-ink); border: 3px solid var(--tb-ink); border-radius: 999px; font-size: 13px; font-weight: 700; padding: 1px 9px; }

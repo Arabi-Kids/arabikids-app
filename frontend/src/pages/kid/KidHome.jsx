@@ -4,7 +4,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import CharacterAvatar from '../../components/characters/CharacterAvatar.jsx';
-import { StarIcon, SpeakerIcon, PlayIcon, NoteIcon, FriendsIcon, GearIcon, LockIcon } from '../../components/kid/KidIcons.jsx';
+import { StarIcon, SpeakerIcon, PlayIcon, NoteIcon, FriendsIcon, GearIcon } from '../../components/kid/KidIcons.jsx';
 import useLetterStages from '../../hooks/useLetterStages.js';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { useLanguage } from '../../context/LanguageContext.jsx';
@@ -12,6 +12,8 @@ import { stageOfLetter, stageOpen } from '../../lib/letterStages.js';
 import { primaryGlyph } from '../../lib/contentHelpers.js';
 import { speakInLanguage } from '../../lib/speech.js';
 import { playTap } from '../../lib/sounds.js';
+import { buildFeed, ageInYears } from '../../lib/kidFeed.js';
+import { getMissed } from '../../lib/missedLetters.js';
 import '../../styles/toybox.css';
 
 const COPY = {
@@ -19,7 +21,13 @@ const COPY = {
   ms: { play: 'Main', sing: 'Nyanyi', together: 'Bersama', learn: 'Belajar', soon: 'Nanti', playWith: 'Main dengan Hudi', today: 'Permainan hari ini', hi: (n) => (n ? `Salam ${n}! Jom main!` : 'Salam! Jom main!'), letter: (n) => `Huruf ${n}`, song: 'Lagu', stars: (n) => `${n} daripada 5 bintang`, grown: 'Orang dewasa' },
   ar: { play: 'العب', sing: 'غنِّ', together: 'معًا', learn: 'تعلَّم', soon: 'قريبًا', playWith: 'العب مع هُدهُد', today: 'ألعاب اليوم', hi: (n) => (n ? `السلام عليكم يا ${n}! هيا نلعب!` : 'السلام عليكم! هيا نلعب!'), letter: (n) => `الحرف ${n}`, song: 'أنشودة', stars: (n) => `${n} من 5 نجوم`, grown: 'للكبار' },
 };
-const BUBBLE_COLORS = ['var(--tb-orange)', 'var(--tb-sky)', 'var(--tb-green)', 'var(--tb-purple)'];
+const FEED = {
+  en: { practice: 'Practice', new: 'New', replay: { find: 'Find', trace: 'Trace', vowels: 'Sounds' }, song: 'Song', islam: 'Wudu & prayer', min: (m) => `${m} min` },
+  ms: { practice: 'Latihan', new: 'Baharu', replay: { find: 'Cari', trace: 'Surih', vowels: 'Bunyi' }, song: 'Lagu', islam: 'Wuduk & solat', min: (m) => `${m} min` },
+  ar: { practice: 'تدريب', new: 'جديد', replay: { find: 'ابحث', trace: 'ارسم', vowels: 'الحركات' }, song: 'أنشودة', islam: 'الوضوء والصلاة', min: (m) => `${m} د` },
+};
+const FEED_COLORS = { practice: 'var(--tb-orange)', new: 'var(--tb-pink)', replay: 'var(--tb-sky)', song: 'var(--tb-purple)', islam: 'var(--tb-green)' };
+const FEED_MIN = { practice: 1, new: 8, replay: 1, song: 2, islam: 3 };
 
 function Hear({ text, lang }) {
   const [on, setOn] = useState(false);
@@ -52,9 +60,13 @@ export default function KidHome() {
 
   // Next letter to play: first unfinished one the child may open, else the first letter.
   const next = letters.find((l) => !done.has(l.id) && canOpen(l)) ?? letters[0];
-  // Today's games: 3 letters from the next one on, plus its song.
-  const start = next ? letters.indexOf(next) : 0;
-  const todays = letters.slice(Math.max(0, start - 1), Math.max(0, start - 1) + 3);
+  // Today's feed: short activities picked for this child (missed, new, replays, song, Islamic life).
+  const f = FEED[language] ?? FEED.en;
+  const feed = useMemo(
+    () => buildFeed({ letters, done, canOpen, missed: getMissed(activeChild?.id), age: ageInYears(activeChild?.dateOfBirth), childId: activeChild?.id }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [letters, done, passed, activeChild?.id, entitled]
+  );
 
   const stars = completed.length % 5;
   const avatarId = activeChild?.demonstrator ?? 'hudi';
@@ -62,7 +74,7 @@ export default function KidHome() {
 
   const tiles = [
     { key: 'play', label: c.play, to: '/play/letters', c: 'var(--tb-pink)', d: 'var(--tb-pink-d)', glyph: <span lang="ar">ب</span> },
-    { key: 'sing', label: c.sing, to: next ? `/play/letters/${next.orderIndex}` : '/play/letters', c: 'var(--tb-gold)', d: 'var(--tb-gold-d)', glyph: <NoteIcon className="" /> },
+    { key: 'sing', label: c.sing, to: next ? `/play/letters/${next.orderIndex}?stop=sing` : '/play/letters', c: 'var(--tb-gold)', d: 'var(--tb-gold-d)', glyph: <NoteIcon className="" /> },
     { key: 'together', label: c.together, to: null, c: 'var(--tb-teal)', d: 'var(--tb-teal-d)', glyph: <FriendsIcon /> },
     { key: 'learn', label: c.learn, to: '/lessons/practical', c: 'var(--tb-violet)', d: 'var(--tb-violet-d)', glyph: <span lang="ar">أ</span> },
   ];
@@ -111,33 +123,23 @@ export default function KidHome() {
       </div>
 
       <h2 className="tb-h">{c.today}</h2>
-      <div className="tb-row">
-        {todays.map((l, i) => {
-          const open = canOpen(l);
+      <div className="tb-feed">
+        {feed.map((card) => {
+          const label =
+            card.kind === 'replay' ? f.replay[card.stop] : card.kind === 'new' ? card.letter.sublabel ?? c.letter(card.letter.orderIndex) : f[card.kind];
+          const badge = card.kind === 'practice' ? f.practice : card.kind === 'new' ? f.new : null;
           return (
-            <div key={l.id}>
-              <Link
-                to={open ? `/play/letters/${l.orderIndex}` : '/pricing'}
-                className="tb-bubble tb-press"
-                style={{ '--c': BUBBLE_COLORS[i % 4] }}
-                aria-label={`${c.letter(l.orderIndex)} ${l.sublabel ?? ''}`}
-              >
-                <span lang="ar">{primaryGlyph(l.label ?? '')}</span>
-                {done.has(l.id) && <StarIcon on className="tb-tick" />}
-                {!open && <span className="tb-lockbadge"><LockIcon /></span>}
-              </Link>
-              <span className="tb-cap">{l.sublabel ?? c.letter(l.orderIndex)}</span>
-            </div>
+            <Link key={card.key} to={card.to} className="tb-fcard tb-press" style={{ '--c': FEED_COLORS[card.kind] }} onClick={playTap}>
+              {badge && <span className="tb-fbadge">{badge}</span>}
+              <span className="tb-fart">
+                {card.kind === 'song' ? <NoteIcon /> : card.kind === 'islam' ? <CharacterAvatar id={avatarId === 'nur' ? 'nur' : 'amir'} state="wave" size={64} /> : <span lang="ar">{primaryGlyph(card.letter.label ?? '')}</span>}
+              </span>
+              <span className="tb-flabel">{label}</span>
+              <span className="tb-fmin">{f.min(FEED_MIN[card.kind])}</span>
+              {card.kind === 'replay' && done.has(card.letter.id) && <StarIcon on className="tb-tick" />}
+            </Link>
           );
         })}
-        {next && (
-          <div>
-            <Link to={`/play/letters/${next.orderIndex}`} className="tb-bubble tb-press" style={{ '--c': BUBBLE_COLORS[3] }} aria-label={`${c.song} ${next.sublabel ?? ''}`}>
-              <NoteIcon />
-            </Link>
-            <span className="tb-cap">{c.song}</span>
-          </div>
-        )}
       </div>
     </div>
   );
