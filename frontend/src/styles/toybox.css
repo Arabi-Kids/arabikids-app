@@ -190,3 +190,9 @@
 .tb .card { background: #fff; box-shadow: none; border: 0; }
 .tb .badge { font-family: 'Fredoka', sans-serif; border: 2px solid var(--tb-ink); }
 .tb-block button:not(.tb-press):not(.btn) { border-color: var(--tb-ink) !important; border-width: 3px !important; border-radius: 18px !important; box-shadow: 0 4px 0 var(--tb-ink) !important; font-family: 'Fredoka', sans-serif; }
+
+/* ---- Stage test (/play/letters/stage/:n/test) ---- */
+.tb-score { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 16px 0; direction: rtl; }
+.tb-scorechip { position: relative; width: 56px; height: 56px; border-radius: 18px; background: #ffffffaa; color: var(--tb-ink); border: 3px solid var(--tb-ink); display: grid; place-items: center; }
+.tb-scorechip.is-ok { background: #fff6cc; }
+.tb-scorechip [lang='ar'] { font-size: 30px; line-height: 1; }

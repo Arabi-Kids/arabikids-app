@@ -93,7 +93,7 @@ export default function KidLetters() {
             {!open && <p className="tb-tray-note">{c.locked(stage.n - 1)}</p>}
             {open && !entitled && letters.length > 0 && letters.every((l) => !l.isFree) && <Link to="/pricing" className="tb-tray-note">{c.plan}</Link>}
             {open && allDone && !isPassed && (
-              <Link to={`/lessons/letters/stage/${stage.n}/test`} className="tb-test tb-press" onClick={playTap}>{c.test}</Link>
+              <Link to={`/play/letters/stage/${stage.n}/test`} className="tb-test tb-press" onClick={playTap}>{c.test}</Link>
             )}
           </section>
         );
