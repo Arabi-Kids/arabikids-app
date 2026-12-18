@@ -15,7 +15,11 @@ export default function FindLetterGame({ target, others, picture, word, audio, i
   const C = toy
     ? { base: '#2b2340', ok: '#2bb673', bad: '#ff8a3d', shadow: '0 5px 0 #2b2340', okBg: '#d9f7e6', badBg: '#ffe6d5' }
     : { base: 'var(--color-blue)', ok: 'var(--color-green)', bad: 'var(--color-orange)', shadow: '0 3px 0 var(--color-blue-dark)', okBg: 'rgba(26,122,74,0.1)', badBg: 'rgba(232,130,60,0.1)' };
-  const tiles = useMemo(() => shuffled([target, ...shuffled(others).slice(0, 5)]), [target, others]);
+  // Keyed on ids, not array identity: a parent re-render (e.g. an audio status change after a
+  // wrong tap) must not reshuffle the tiles under the child's finger.
+  const othersKey = others.map((o) => o.id).join(',');
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const tiles = useMemo(() => shuffled([target, ...shuffled(others).slice(0, 5)]), [target.id, othersKey]);
   const [wrong, setWrong] = useState(null);
   const [won, setWon] = useState(false);
   const [line, setLine] = useState('ask');

@@ -9,6 +9,10 @@ import AnimalArt, { hasArt } from '../../components/animals/AnimalArt.jsx';
 import FindLetterGame from '../../components/FindLetterGame.jsx';
 import Confetti from '../../components/Confetti.jsx';
 import { StarIcon } from '../../components/kid/KidIcons.jsx';
+import PickPictureGame from '../../components/kid/PickPictureGame.jsx';
+import SongPlaylist from '../../components/kid/SongPlaylist.jsx';
+import { updateMissed } from '../../lib/missedLetters.js';
+import { letterSongUrl } from '../../lib/letterSongs.js';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { useLanguage } from '../../context/LanguageContext.jsx';
 import useAudio from '../../hooks/useAudio.js';
@@ -22,6 +26,11 @@ import '../../styles/toybox.css';
 
 const BACK = { en: 'Back', ms: 'Kembali', ar: 'رجوع' };
 const HEAR = { en: 'Hear Hudi again', ms: 'Dengar Hudi lagi', ar: 'اسمع هُدهُد مرة أخرى' };
+const X = {
+  en: { pick: 'Which picture starts with this letter?', practiceMissed: 'Practise the missed letters', practicing: 'Practice: no score, just play!', ready: "I'm ready! Take the test", songs: 'Sing the stage songs', stop: 'Stop' },
+  ms: { pick: 'Gambar mana bermula dengan huruf ini?', practiceMissed: 'Latih huruf yang terlepas', practicing: 'Latihan: tiada markah, main saja!', ready: 'Saya sedia! Ambil ujian', songs: 'Nyanyi lagu peringkat', stop: 'Henti' },
+  ar: { pick: 'أيّ صورة تبدأ بهذا الحرف؟', practiceMissed: 'تدرّب على الحروف الفائتة', practicing: 'تدريب: بلا درجات، فقط العب!', ready: 'أنا مستعد! ابدأ الاختبار', songs: 'غنِّ أناشيد المرحلة', stop: 'إيقاف' },
+};
 
 export default function KidStageTest() {
   const { stageNo } = useParams();
@@ -37,11 +46,17 @@ export default function KidStageTest() {
   const [results, setResults] = useState([]); // true = found on first try, per round
   const [result, setResult] = useState(null); // null | { ok, n, pass }
   const [error, setError] = useState('');
+  const [practice, setPractice] = useState(null); // null | missed letter ids (practice round, never scored)
   const firstTryRef = useRef(0);
+  const x = X[language] ?? X.en;
 
   const items = useMemo(() => (stage ? stageLetterRows(rows, stage).map((r) => letterItem(r, language)) : []), [rows, stage, language]);
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const order = useMemo(() => shuffled(items), [items, attempt]);
+  // Mixed questions: rounds alternate between "find the letter" and "pick the picture".
+  const order = useMemo(() => {
+    const pool = practice ? items.filter((i) => practice.includes(i.id)) : items;
+    return shuffled(pool).map((it, i) => ({ ...it, kind: i % 2 === 1 && (hasArt(it.art) || it.emoji !== '❔') ? 'picture' : 'find' }));
+  }, [items, attempt, practice]);
 
   const dir = language === 'ar' ? 'rtl' : 'ltr';
   if (!stage) return <Navigate to="/play/letters" replace />;
@@ -53,6 +68,11 @@ export default function KidStageTest() {
   const last = idx === order.length - 1;
 
   async function finish() {
+    if (practice) {
+      setResult({ practice: true });
+      return;
+    }
+    updateMissed(activeChild?.id, order.filter((_, i) => !results[i]).map((l) => l.id), order.filter((_, i) => results[i]).map((l) => l.id));
     const ok = firstTryRef.current;
     const n = order.length;
     const pass = ok / n >= PASS_RATIO;
@@ -75,8 +95,20 @@ export default function KidStageTest() {
     setRoundDone(false);
   }
 
+  function startPractice() {
+    playTap();
+    setPractice(order.filter((_, i) => !results[i]).map((l) => l.id));
+    firstTryRef.current = 0;
+    setResults([]);
+    setIdx(0);
+    setRoundDone(false);
+    setResult(null);
+    setAttempt((a) => a + 1);
+  }
+
   function retry() {
     playTap();
+    setPractice(null);
     firstTryRef.current = 0;
     setResults([]);
     setIdx(0);
@@ -97,7 +129,23 @@ export default function KidStageTest() {
     </div>
   );
 
+  if (result?.practice) {
+    return (
+      <div className="tb" dir={dir}>
+        {top}
+        <div className="tb-win">
+          <CharacterAvatar id="hudi" state="cheer" size={150} />
+          <p className="tb-wintext">{FIND_OK_TEXT[voiceLang]}</p>
+        </div>
+        <button type="button" className="tb-test tb-press tb-next" onClick={retry}>{x.ready}</button>
+        <Link to="/play/letters" className="tb-ghost tb-press" style={{ marginTop: 14 }}>{st.backToStages}</Link>
+      </div>
+    );
+  }
+
   if (result) {
+    const songs = stageLetterRows(rows, stage).map((r) => ({ src: letterSongUrl(r.orderIndex, language), glyph: letterItem(r, language).glyph })).filter((x) => x.src);
+    const missedAny = results.some((r) => !r);
     const lastStage = stage.n === LETTER_STAGES.length;
     return (
       <div className="tb" dir={dir}>
@@ -123,6 +171,7 @@ export default function KidStageTest() {
         </div>
         {error && <p className="tb-tray-note">{error}</p>}
         {result.pass && !activeChild && <p className="tb-tray-note">{st.needChild}</p>}
+        {result.pass && songs.length > 0 && <SongPlaylist songs={songs} label={x.songs} stopLabel={x.stop} />}
         {result.pass ? (
           <>
             <Link to={`/lessons/letters/stage/${stage.n}/print/certificate`} className="tb-test tb-press">{st.viewCertificate}</Link>
@@ -130,7 +179,8 @@ export default function KidStageTest() {
           </>
         ) : (
           <>
-            <button type="button" className="tb-test tb-press tb-next" onClick={retry}>{st.testRetry}</button>
+            {missedAny && <button type="button" className="tb-test tb-press tb-next" onClick={startPractice}>{x.practiceMissed}</button>}
+            <button type="button" className={missedAny ? 'tb-ghost tb-press tb-next' : 'tb-test tb-press tb-next'} style={missedAny ? { marginTop: 14 } : undefined} onClick={retry}>{st.testRetry}</button>
             <Link to="/play/letters" className="tb-ghost tb-press" style={{ marginTop: 14 }}>{st.backToStages}</Link>
           </>
         )}
@@ -153,26 +203,43 @@ export default function KidStageTest() {
         ))}
       </ol>
       <p className="tb-steplabel tb-steplabel-now">{fill(st.testRound, { i: idx + 1, n: order.length })}</p>
+      {practice && <p className="tb-practice">{x.practicing}</p>}
 
       <div className="tb-stage" style={{ '--c': 'var(--tb-violet)' }}>
-        <div className="tb-canvas tb-block tb-find">
-          <FindLetterGame
-            key={`${attempt}-${current.id}`}
-            target={{ id: current.id, glyph: current.glyph }}
-            others={items.filter((o) => o.id !== current.id).map((o) => ({ id: o.id, glyph: o.glyph }))}
-            picture={hasArt(current.art) ? <AnimalArt name={current.art} size={80} /> : current.emoji}
-            word={wordAr}
-            audio={audio}
-            ids={{ ask: `FIND.${current.id}.ask.${voiceLang}`, wrong: `FIND.${current.id}.wrong.${voiceLang}`, ok: `FIND.ok.${voiceLang}` }}
-            text={{ ask: findTexts.ask[voiceLang], wrong: findTexts.wrong[voiceLang], ok: FIND_OK_TEXT[voiceLang], hearAgain: HEAR[language] ?? HEAR.en, comingSoon: '' }}
-            onWin={({ mistakes }) => {
+        {current.kind === 'picture' ? (
+          <div className="tb-canvas tb-block">
+            <PickPictureGame
+              key={`${attempt}-${current.id}-p`}
+              target={current}
+              others={items.filter((o) => o.id !== current.id)}
+              prompt={x.pick}
+              onWin={({ mistakes }) => {
               if (mistakes === 0) firstTryRef.current += 1;
               setResults((r) => { const c = [...r]; c[idx] = mistakes === 0; return c; });
               setRoundDone(true);
             }}
-            variant="toybox"
-          />
-        </div>
+            />
+          </div>
+        ) : (
+        <div className="tb-canvas tb-block tb-find">
+            <FindLetterGame
+              key={`${attempt}-${current.id}`}
+              target={{ id: current.id, glyph: current.glyph }}
+              others={items.filter((o) => o.id !== current.id).map((o) => ({ id: o.id, glyph: o.glyph }))}
+              picture={hasArt(current.art) ? <AnimalArt name={current.art} size={80} /> : current.emoji}
+              word={wordAr}
+              audio={audio}
+              ids={{ ask: `FIND.${current.id}.ask.${voiceLang}`, wrong: `FIND.${current.id}.wrong.${voiceLang}`, ok: `FIND.ok.${voiceLang}` }}
+              text={{ ask: findTexts.ask[voiceLang], wrong: findTexts.wrong[voiceLang], ok: FIND_OK_TEXT[voiceLang], hearAgain: HEAR[language] ?? HEAR.en, comingSoon: '' }}
+              onWin={({ mistakes }) => {
+                if (mistakes === 0) firstTryRef.current += 1;
+                setResults((r) => { const c = [...r]; c[idx] = mistakes === 0; return c; });
+                setRoundDone(true);
+              }}
+              variant="toybox"
+            />
+          </div>
+        )}
       </div>
 
       <button type="button" className="tb-test tb-press tb-next" disabled={!roundDone} onClick={next}>
