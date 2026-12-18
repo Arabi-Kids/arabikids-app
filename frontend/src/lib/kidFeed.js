@@ -59,8 +59,8 @@ export function buildFeed({ letters, done, canOpen, missed = [], age = null, chi
   const songLetter = next ?? pick(replayPool, rnd);
   if (songLetter) add({ key: `song-${songLetter.id}`, kind: 'song', letter: songLetter, stop: 'sing', to: `/play/letters/${songLetter.orderIndex}?stop=sing` });
 
-  // 5. Islamic practical life (wudu, prayer, du'as) - stage 1 is free.
-  add({ key: 'islam-1', kind: 'islam', to: '/lessons/practical/stage/1' });
+  // 5. Islamic practical life (wudu, prayer, du'as): the hub is open to everyone.
+  add({ key: 'islam-1', kind: 'islam', to: '/lessons/practical' });
 
   // Fill any gap with another replay.
   for (let i = 0; cards.length < 6 && i < 6 && replayPool.length; i += 1) {

@@ -231,3 +231,10 @@
 .tb-player.is-turn { opacity: 1; transform: scale(1.05); }
 .tb-player-name { font-weight: 700; font-size: 17px; text-shadow: 0 2px 0 rgba(43,35,64,.35); }
 .tb-player-score { display: inline-flex; align-items: center; gap: 4px; background: #fff; color: var(--tb-ink); border: 3px solid var(--tb-ink); border-radius: 999px; padding: 1px 10px 1px 4px; font-weight: 700; }
+.tb-versus.is-compact { margin: 8px 0 2px; gap: 8px; }
+.tb-versus.is-compact .tb-player { flex-direction: row; justify-content: center; gap: 6px; padding: 2px 8px; border-radius: 18px; border-width: 3px; box-shadow: 0 3px 0 var(--tb-ink); }
+.tb-versus.is-compact .tb-player-name { font-size: 14px; }
+.tb-versus.is-compact .tb-player-score { padding: 0 8px 0 2px; font-size: 14px; }
+.tb-versus.is-compact + .tb-steplabel-now { margin: 6px 0 8px; }
+.tb-versus.is-compact ~ .tb-stage { padding: 10px; }
+.tb-versus.is-compact ~ .tb-stage .tb-find .tb-pp-head, .tb-versus.is-compact ~ .tb-stage .tb-find > div > div:first-child { margin-bottom: 6px !important; }

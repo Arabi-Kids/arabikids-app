@@ -125,6 +125,7 @@ export default function KidLetter() {
   const [state, setState] = useState('loading'); // loading | ok | locked
   const [step, setStep] = useState(0);
   const [found, setFound] = useState(false);
+  const [findMistakes, setFindMistakes] = useState(0);
   const [finished, setFinished] = useState(false);
   const [chanting, setChanting] = useState(false);
   const [round, setRound] = useState(0);
@@ -208,7 +209,8 @@ export default function KidLetter() {
     playCelebration();
     if (isSingle) {
       // A short feed activity: a star, but the letter is only "done" after the whole lesson.
-      if (single === 'find') clearMissed(activeChild?.id, letterId);
+      // Only a clean first-try find takes the letter off the practice list.
+      if (single === 'find' && findMistakes === 0) clearMissed(activeChild?.id, letterId);
       return;
     }
     if (!activeChild) return;
@@ -443,7 +445,7 @@ export default function KidLetter() {
               audio={audio}
               ids={{ ask: `FIND.${letterId}.ask.${voiceLang}`, wrong: `FIND.${letterId}.wrong.${voiceLang}`, ok: `FIND.ok.${voiceLang}` }}
               text={{ ask: findTexts.ask[voiceLang], wrong: findTexts.wrong[voiceLang], ok: FIND_OK_TEXT[voiceLang], hearAgain: c.hearAgain, comingSoon: '' }}
-              onWin={() => setFound(true)}
+              onWin={({ mistakes }) => { setFindMistakes(mistakes); setFound(true); }}
               variant="toybox"
             />
           </div>

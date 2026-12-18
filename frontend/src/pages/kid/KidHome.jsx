@@ -126,7 +126,7 @@ export default function KidHome() {
       <div className="tb-feed">
         {feed.map((card) => {
           const label =
-            card.kind === 'replay' ? f.replay[card.stop] : card.kind === 'new' ? card.letter.sublabel ?? c.letter(card.letter.orderIndex) : f[card.kind];
+            card.kind === 'replay' ? f.replay[card.stop] : card.kind === 'new' || card.kind === 'practice' ? card.letter.sublabel ?? c.letter(card.letter.orderIndex) : f[card.kind];
           const badge = card.kind === 'practice' ? f.practice : card.kind === 'new' ? f.new : null;
           return (
             <Link key={card.key} to={card.to} className="tb-fcard tb-press" style={{ '--c': FEED_COLORS[card.kind] }} onClick={playTap}>

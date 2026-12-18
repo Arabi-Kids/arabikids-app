@@ -67,10 +67,10 @@ export default function KidTogether() {
     </div>
   );
   const scoreboard = (
-    <div className="tb-versus">
+    <div className={`tb-versus${phase === 'play' ? ' is-compact' : ''}`}>
       {PLAYERS.map((p, i) => (
         <div key={p.id} className={`tb-player${phase === 'play' && player === i ? ' is-turn' : ''}`} style={{ '--c': p.color }}>
-          <CharacterAvatar id={p.id} state={phase === 'end' ? 'cheer' : phase === 'play' && player === i ? 'wave' : 'idle'} size={58} />
+          <CharacterAvatar id={p.id} state={phase === 'end' ? 'cheer' : phase === 'play' && player === i ? 'wave' : 'idle'} size={phase === 'play' ? 34 : 58} />
           <span className="tb-player-name">{c.p(i + 1)}</span>
           <span className="tb-player-score"><StarIcon on className="tb-chip-star" /> {scores[i]}</span>
         </div>
@@ -124,7 +124,7 @@ export default function KidTogether() {
             key={`${game}-${turn}`}
             target={{ id: current.id, glyph: current.glyph }}
             others={pool.filter((o) => o.id !== current.id).map((o) => ({ id: o.id, glyph: o.glyph }))}
-            picture={hasArt(current.art) ? <AnimalArt name={current.art} size={72} /> : current.emoji}
+            picture={hasArt(current.art) ? <AnimalArt name={current.art} size={56} /> : current.emoji}
             word={firstWord(d.main_word)}
             audio={audio}
             ids={{ ask: `FIND.${current.id}.ask.${voiceLang}`, wrong: `FIND.${current.id}.wrong.${voiceLang}`, ok: `FIND.ok.${voiceLang}` }}
