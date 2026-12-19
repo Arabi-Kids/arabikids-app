@@ -49,6 +49,7 @@ import KidLetters from './pages/kid/KidLetters.jsx';
 import KidLetter from './pages/kid/KidLetter.jsx';
 import KidStageTest from './pages/kid/KidStageTest.jsx';
 import KidTogether from './pages/kid/KidTogether.jsx';
+import KidStickers from './pages/kid/KidStickers.jsx';
 
 // Kid screens (Design B) are full-screen: no site navbar or footer.
 function useKidScreen() {
@@ -73,6 +74,7 @@ export default function PublicSite() {
               <Route path="/play/letters/:letterNo" element={<KidLetter />} />
               <Route path="/play/letters/stage/:stageNo/test" element={<KidStageTest />} />
               <Route path="/play/together" element={<KidTogether />} />
+              <Route path="/play/stickers" element={<KidStickers />} />
               <Route path="/how-it-works" element={<HowItWorks />} />
               <Route path="/pricing" element={<Pricing />} />
               <Route path="/checkout" element={<CheckoutStatus />} />

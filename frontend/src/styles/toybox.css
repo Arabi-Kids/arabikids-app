@@ -238,3 +238,32 @@
 .tb-versus.is-compact + .tb-steplabel-now { margin: 6px 0 8px; }
 .tb-versus.is-compact ~ .tb-stage { padding: 10px; }
 .tb-versus.is-compact ~ .tb-stage .tb-find .tb-pp-head, .tb-versus.is-compact ~ .tb-stage .tb-find > div > div:first-child { margin-bottom: 6px !important; }
+
+/* ---- Stars → sticker packs ---------------------------------------------- */
+.tb-packhint { margin: 10px 0 0; background: #fff; color: var(--tb-ink); border: 3px solid var(--tb-ink); border-radius: 999px; padding: 4px 14px; font-weight: 700; font-size: 16px; }
+.tb-reveal { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 24px; }
+.tb-reveal-title { font-size: 34px; margin: 0; text-shadow: 0 4px 0 rgba(43,35,64,.45); }
+.tb-reveal-name { margin: 6px 0 18px; background: var(--tb-yellow); color: var(--tb-ink); border: 3px solid var(--tb-ink); border-radius: 999px; padding: 4px 16px; font-weight: 700; font-size: 18px; }
+.tb-packbox { position: relative; width: 210px; height: 240px; border-radius: 30px; background: repeating-linear-gradient(45deg, var(--tb-pink) 0 22px, var(--tb-orange) 22px 44px); display: flex; align-items: flex-end; justify-content: center; padding: 0 0 22px; animation: tb-shake 1.6s ease-in-out infinite; font: inherit; }
+.tb-packbox-bow { position: absolute; top: -26px; left: 50%; width: 70px; height: 52px; transform: translateX(-50%); background: var(--tb-yellow); border: 4px solid var(--tb-ink); border-radius: 50% 50% 14px 14px; }
+.tb-packbox-label { background: #fff; color: var(--tb-ink); border: 3px solid var(--tb-ink); border-radius: 999px; padding: 6px 16px; font-weight: 700; font-size: 18px; }
+@keyframes tb-shake { 0%, 70%, 100% { transform: rotate(0); } 76% { transform: rotate(-5deg); } 84% { transform: rotate(5deg); } 92% { transform: rotate(-3deg); } }
+.tb-reveal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 4px 0 22px; }
+.tb-reveal .tb-test, .tb-reveal .tb-ghost { width: 100%; margin-top: 0; }
+.tb-reveal .tb-ghost { margin-top: 12px; }
+.tb-sticker { display: grid; place-items: center; width: 132px; height: 132px; border-radius: 50%; background: #fff; border: 5px solid #fff; box-shadow: 0 0 0 4px var(--tb-ink), 0 8px 0 4px var(--tb-ink); }
+.tb-sticker.is-new { animation: tb-pop .6s ease-out both; }
+.tb-sticker.is-empty { background: #ffffff55; border-color: transparent; color: #fff; font-size: 40px; font-weight: 700; box-shadow: 0 0 0 4px #ffffff99; }
+@media (prefers-reduced-motion: reduce) { .tb-packbox, .tb-sticker.is-new { animation: none; } }
+
+/* Sticker book */
+.tb-starbar { background: #fff; color: var(--tb-ink); border: 4px solid var(--tb-ink); border-radius: 26px; box-shadow: 0 6px 0 var(--tb-ink); padding: 12px 16px; margin: 6px 0 20px; }
+.tb-starbar-stars { display: flex; justify-content: center; gap: 6px; }
+.tb-starbar-stars svg { width: 38px; height: 38px; }
+.tb-starbar p { margin: 6px 0 0; text-align: center; font-weight: 700; font-size: 16px; }
+.tb-pack { background: #ffffff2e; border: 4px solid var(--tb-ink); border-radius: 28px; padding: 12px 12px 16px; margin-bottom: 18px; }
+.tb-pack h2 { margin: 0 0 10px; font-size: 20px; text-align: center; }
+.tb-pack-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; justify-items: center; }
+.tb-pack .tb-sticker { width: 74px; height: 74px; border-width: 3px; box-shadow: 0 0 0 3px var(--tb-ink), 0 4px 0 3px var(--tb-ink); }
+.tb-pack .tb-sticker.is-empty { font-size: 28px; box-shadow: 0 0 0 3px #ffffff99; }
+.tb-pack.is-locked { opacity: .75; }

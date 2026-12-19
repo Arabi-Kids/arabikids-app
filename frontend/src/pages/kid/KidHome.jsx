@@ -1,7 +1,6 @@
 // Kid home in Design B (bubbly toy box). Route: /play
-// Uses today's data: letters, completed items and stickers. Stars are counted from
-// completed activities until the play-and-learn migration adds real star rows.
-import { useMemo, useState } from 'react';
+// Uses letters, completed items and stars (child_rewards). Tapping the stars opens the sticker book.
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import CharacterAvatar from '../../components/characters/CharacterAvatar.jsx';
 import { StarIcon, SpeakerIcon, PlayIcon, NoteIcon, FriendsIcon, GearIcon } from '../../components/kid/KidIcons.jsx';
@@ -14,12 +13,13 @@ import { speakInLanguage } from '../../lib/speech.js';
 import { playTap } from '../../lib/sounds.js';
 import { buildFeed, ageInYears } from '../../lib/kidFeed.js';
 import { getMissed } from '../../lib/missedLetters.js';
+import { getRewards, STARS_PER_PACK } from '../../lib/rewards.js';
 import '../../styles/toybox.css';
 
 const COPY = {
-  en: { play: 'Play', sing: 'Sing', together: 'Together', learn: 'Learn', soon: 'Soon', playWith: 'Play with Hudi', today: "Today's games", hi: (n) => (n ? `Salaam ${n}! Let's play!` : "Salaam! Let's play!"), letter: (n) => `Letter ${n}`, song: 'Song', stars: (n) => `${n} of 5 stars`, grown: 'Grown-ups' },
-  ms: { play: 'Main', sing: 'Nyanyi', together: 'Bersama', learn: 'Belajar', soon: 'Nanti', playWith: 'Main dengan Hudi', today: 'Permainan hari ini', hi: (n) => (n ? `Salam ${n}! Jom main!` : 'Salam! Jom main!'), letter: (n) => `Huruf ${n}`, song: 'Lagu', stars: (n) => `${n} daripada 5 bintang`, grown: 'Orang dewasa' },
-  ar: { play: 'العب', sing: 'غنِّ', together: 'معًا', learn: 'تعلَّم', soon: 'قريبًا', playWith: 'العب مع هُدهُد', today: 'ألعاب اليوم', hi: (n) => (n ? `السلام عليكم يا ${n}! هيا نلعب!` : 'السلام عليكم! هيا نلعب!'), letter: (n) => `الحرف ${n}`, song: 'أنشودة', stars: (n) => `${n} من 5 نجوم`, grown: 'للكبار' },
+  en: { play: 'Play', sing: 'Sing', together: 'Together', learn: 'Learn', soon: 'Soon', playWith: 'Play with Hudi', today: "Today's games", hi: (n) => (n ? `Salaam ${n}! Let's play!` : "Salaam! Let's play!"), letter: (n) => `Letter ${n}`, song: 'Song', stars: (n) => `${n} of 5 stars`, grown: 'Grown-ups', book: 'My stickers' },
+  ms: { play: 'Main', sing: 'Nyanyi', together: 'Bersama', learn: 'Belajar', soon: 'Nanti', playWith: 'Main dengan Hudi', today: 'Permainan hari ini', hi: (n) => (n ? `Salam ${n}! Jom main!` : 'Salam! Jom main!'), letter: (n) => `Huruf ${n}`, song: 'Lagu', stars: (n) => `${n} daripada 5 bintang`, grown: 'Orang dewasa', book: 'Pelekat saya' },
+  ar: { play: 'العب', sing: 'غنِّ', together: 'معًا', learn: 'تعلَّم', soon: 'قريبًا', playWith: 'العب مع هُدهُد', today: 'ألعاب اليوم', hi: (n) => (n ? `السلام عليكم يا ${n}! هيا نلعب!` : 'السلام عليكم! هيا نلعب!'), letter: (n) => `الحرف ${n}`, song: 'أنشودة', stars: (n) => `${n} من 5 نجوم`, grown: 'للكبار', book: 'ملصقاتي' },
 };
 const FEED = {
   en: { practice: 'Practice', new: 'New', replay: { find: 'Find', trace: 'Trace', vowels: 'Sounds' }, song: 'Song', islam: 'Wudu & prayer', min: (m) => `${m} min` },
@@ -68,7 +68,14 @@ export default function KidHome() {
     [letters, done, passed, activeChild?.id, entitled]
   );
 
-  const stars = completed.length % 5;
+  // Stars come from child_rewards; until they load (or for a guest) count finished letters.
+  const [rewardStars, setRewardStars] = useState(null);
+  useEffect(() => {
+    let live = true;
+    getRewards(activeChild?.id).then((r) => live && setRewardStars(r.stars)).catch(() => {});
+    return () => { live = false; };
+  }, [activeChild?.id]);
+  const stars = (rewardStars ?? completed.length) % STARS_PER_PACK;
   const avatarId = activeChild?.demonstrator ?? 'hudi';
   const name = activeChild?.name?.split(' ')[0];
 
@@ -87,9 +94,9 @@ export default function KidHome() {
         <Link to="/account" className="tb-me tb-press" aria-label={name ?? 'Me'}>
           <CharacterAvatar id={avatarId} size={56} />
         </Link>
-        <div className="tb-stars tb-press" role="status" aria-label={c.stars(stars)}>
+        <Link to="/play/stickers" className="tb-stars tb-press" aria-label={`${c.stars(stars)} · ${c.book}`} onClick={playTap}>
           {[0, 1, 2, 3, 4].map((i) => <StarIcon key={i} on={i < stars} />)}
-        </div>
+        </Link>
         <Link to="/progress" className="tb-round tb-press" aria-label={c.grown}><GearIcon /></Link>
       </div>
 

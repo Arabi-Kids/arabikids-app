@@ -19,7 +19,7 @@ import { useActiveChild } from '../../context/ActiveChildContext.jsx';
 import { useLanguage } from '../../context/LanguageContext.jsx';
 import useAudio from '../../hooks/useAudio.js';
 import {
-  getLetterBundle, getContentItems, completeContentItem, awardSticker, listStickers, listSeenIntroIds, markIntroSeen,
+  getLetterBundle, getContentItems, awardSticker, listStickers, listSeenIntroIds, markIntroSeen,
 } from '../../lib/content.js';
 import { LETTER_STAGES, stageOfLetter, stageOpen, stageStickerId } from '../../lib/letterStages.js';
 import {
@@ -33,6 +33,8 @@ import { letterSongUrl } from '../../lib/letterSongs.js';
 import { duckMusic, unduckMusic } from '../../lib/music.js';
 import { playTap, playCelebration } from '../../lib/sounds.js';
 import { clearMissed } from '../../lib/missedLetters.js';
+import { completeActivity, STARS_PER_PACK } from '../../lib/rewards.js';
+import PackReveal from '../../components/kid/PackReveal.jsx';
 import '../../styles/toybox.css';
 
 const COUNT = 28;
@@ -42,19 +44,19 @@ const COPY = {
   en: {
     hello: 'Hello', meet: 'Meet', vowels: 'Sounds', chant: 'Chant', positions: 'In words', sentence: 'Sentence', trace: 'Trace', say: 'Say', find: 'Find', match: 'Match', sing: 'Sing',
     next: 'Next', back: 'Back', tapLetter: 'Tap me to hear my name!', hearAgain: 'Hear Hudi again', traceHelp: 'Draw over me with your finger!', sayHelp: 'Listen, then say it out loud!',
-    singHelp: 'Sing my song with Hudi!', play: 'Play song', stop: 'Stop', done: 'You earned a star!', nextLetter: 'Next letter', again: 'Play again', letters: 'All letters',
+    singHelp: 'Sing my song with Hudi!', play: 'Play song', stop: 'Stop', done: 'You earned a star!', doneAgain: 'Great playing!', toPack: '{n} more stars for a sticker pack', nextLetter: 'Next letter', again: 'Play again', letters: 'All letters',
     locked: 'This letter needs a plan. Ask a grown-up!', plan: 'For grown-ups', loading: '…', home: 'Home', fullLesson: 'Play the whole letter',
   },
   ms: {
     hello: 'Hai', meet: 'Kenal', vowels: 'Bunyi', chant: 'Lagukan', positions: 'Dalam kata', sentence: 'Ayat', trace: 'Surih', say: 'Sebut', find: 'Cari', match: 'Padan', sing: 'Nyanyi',
     next: 'Seterusnya', back: 'Kembali', tapLetter: 'Tekan saya untuk dengar nama saya!', hearAgain: 'Dengar Hudi lagi', traceHelp: 'Lukis atas saya dengan jari!', sayHelp: 'Dengar, kemudian sebut dengan kuat!',
-    singHelp: 'Nyanyi lagu saya bersama Hudi!', play: 'Main lagu', stop: 'Henti', done: 'Kamu dapat bintang!', nextLetter: 'Huruf seterusnya', again: 'Main lagi', letters: 'Semua huruf',
+    singHelp: 'Nyanyi lagu saya bersama Hudi!', play: 'Main lagu', stop: 'Henti', done: 'Kamu dapat bintang!', doneAgain: 'Hebatnya!', toPack: '{n} bintang lagi untuk pek pelekat', nextLetter: 'Huruf seterusnya', again: 'Main lagi', letters: 'Semua huruf',
     locked: 'Huruf ini perlukan pelan. Tanya orang dewasa!', plan: 'Untuk orang dewasa', loading: '…', home: 'Laman utama', fullLesson: 'Main seluruh huruf',
   },
   ar: {
     hello: 'مرحبًا', meet: 'تعرَّف', vowels: 'الحركات', chant: 'ردِّد', positions: 'في الكلمات', sentence: 'جملة', trace: 'ارسم', say: 'انطق', find: 'ابحث', match: 'طابِق', sing: 'غنِّ',
     next: 'التالي', back: 'رجوع', tapLetter: 'اضغط عليّ لتسمع اسمي!', hearAgain: 'اسمع هُدهُد مرة أخرى', traceHelp: 'ارسمني بإصبعك!', sayHelp: 'استمع ثم انطقها بصوت عالٍ!',
-    singHelp: 'غنِّ أنشودتي مع هُدهُد!', play: 'شغّل الأنشودة', stop: 'إيقاف', done: 'ربحت نجمة!', nextLetter: 'الحرف التالي', again: 'العب مرة أخرى', letters: 'كل الحروف',
+    singHelp: 'غنِّ أنشودتي مع هُدهُد!', play: 'شغّل الأنشودة', stop: 'إيقاف', done: 'ربحت نجمة!', doneAgain: 'أحسنت اللعب!', toPack: 'باقي {n} نجوم لحزمة ملصقات', nextLetter: 'الحرف التالي', again: 'العب مرة أخرى', letters: 'كل الحروف',
     locked: 'هذا الحرف يحتاج اشتراكًا. اسأل أحد الكبار!', plan: 'للكبار', loading: '…', home: 'الرئيسية', fullLesson: 'العب الحرف كاملًا',
   },
 };
@@ -127,6 +129,8 @@ export default function KidLetter() {
   const [found, setFound] = useState(false);
   const [findMistakes, setFindMistakes] = useState(0);
   const [finished, setFinished] = useState(false);
+  const [reward, setReward] = useState(null); // { star, stars, pack, stickers } from completeActivity
+  const [showPack, setShowPack] = useState(false);
   const [chanting, setChanting] = useState(false);
   const [round, setRound] = useState(0);
   const timers = useRef([]);
@@ -213,9 +217,10 @@ export default function KidLetter() {
       if (single === 'find' && findMistakes === 0) clearMissed(activeChild?.id, letterId);
       return;
     }
-    if (!activeChild) return;
-    await completeContentItem({ childId: activeChild.id, itemId: letterId }).catch(() => {});
-    awardSticker(activeChild.id, `letter-${letterId}`).catch(() => {});
+    const r = await completeActivity(activeChild?.id, letterId);
+    setReward(r);
+    if (r.pack) setShowPack(true);
+    if (activeChild) awardSticker(activeChild.id, `letter-${letterId}`).catch(() => {});
   }
 
   const top = (title) => (
@@ -277,7 +282,18 @@ export default function KidLetter() {
   const canNext = cur !== 'find' || found;
   const color = STOP_COLORS[step % STOP_COLORS.length];
 
+  if (finished && showPack && reward?.pack) {
+    return (
+      <div className="tb" dir={language === 'ar' ? 'rtl' : 'ltr'}>
+        <Confetti active />
+        <PackReveal packId={reward.pack} stickers={reward.stickers ?? []} language={language}
+          onClose={() => setShowPack(false)} onBook={() => navigate('/play/stickers')} />
+      </div>
+    );
+  }
+
   if (finished) {
+    const toPack = reward?.star ? STARS_PER_PACK - (reward.stars % STARS_PER_PACK) : null;
     return (
       <div className="tb" dir={language === 'ar' ? 'rtl' : 'ltr'}>
         <Confetti active />
@@ -285,7 +301,10 @@ export default function KidLetter() {
         <div className="tb-win">
           <StarIcon on className="tb-bigstar" />
           <CharacterAvatar id="hudi" state="cheer" size={150} />
-          <p className="tb-wintext">{c.done}</p>
+          <p className="tb-wintext">{reward && !reward.star && !isSingle && activeChild ? c.doneAgain : c.done}</p>
+          {toPack !== null && toPack < STARS_PER_PACK && (
+            <p className="tb-packhint">{c.toPack.replace('{n}', toPack)}</p>
+          )}
         </div>
         {isSingle ? (
           <Link to="/play" className="tb-test tb-press" onClick={playTap}>{c.home}</Link>
@@ -293,7 +312,7 @@ export default function KidLetter() {
           n < COUNT && <Link to={`/play/letters/${n + 1}`} className="tb-test tb-press" onClick={playTap}>{c.nextLetter}</Link>
         )}
         <div className="tb-two">
-          <button type="button" className="tb-ghost tb-press" onClick={() => { setFinished(false); setStep(0); setFound(false); }}>{c.again}</button>
+          <button type="button" className="tb-ghost tb-press" onClick={() => { setFinished(false); setReward(null); setStep(0); setFound(false); }}>{c.again}</button>
           {isSingle ? (
             <Link to={`/play/letters/${n}`} className="tb-ghost tb-press">{c.fullLesson}</Link>
           ) : (
