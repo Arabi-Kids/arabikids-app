@@ -3,6 +3,8 @@
 Last updated: 2026-12-19
 
 ## Done recently
+- Islamic topics in Design B: hub `/play/islam` (10 picture cards, stage 1 free) and `/play/islam/:n` (same wudu/prayer/du'a/adhkar flows inside the toy-box frame). Finishing a topic = 1 star (counts toward packs) + the old stickers. Kid home "Learn" tile is now "Islam"; the daily feed's Islam card rotates topics. Old `/lessons/practical...` and `/lessons/letters...` links now redirect to the new screens (printables stay). Screenshots 32-35.
+- Not yet in Design B: Quran (`/lessons/quran`), Arabic curriculum (`/lessons/stage/...`), and the site pages around them. Order agreed: Islamic topics (done) -> rest of the redesign -> voices last.
 - Stars + sticker packs (live DB): finishing a whole letter in Design B gives a star the first time (`complete_activity` RPC); every 5 stars opens a pack with a tap-to-open reveal. 8 packs of 4 stickers drawn with our own animal art (`supabase/seed_sticker_packs.sql`, applied to live; also backfilled stars for 2 children from letters they had already finished). Sticker book at `/play/stickers` (tap the stars on kid home). Only Design B letters give stars for now; classic pages don't. Screenshots 27-30.
 - Parents' report: "Play & Learn report" section at the top of `/progress` (stars, packs, letters 28, stage tests, days played this week, letters to practise, other topics, recently finished). Letters to practise are per device. Dev preview `/dev/play-report`. Screenshot 31.
 - Play Together at `/play/together` (no DB): two children on one device take turns finding letters (8 turns), first-try = star for that player, both cheered at the end. Home "Together" tile is no longer "Soon". Screenshot: `replica/screens/build/26-together.png`.

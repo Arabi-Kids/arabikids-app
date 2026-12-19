@@ -17,7 +17,7 @@ export const PILLARS = [
     tagline: 'Wudu, Salah and everyday du’as, step by step.',
     icon: '🕌',
     status: 'live',
-    path: '/lessons/practical',
+    path: '/play/islam',
     accent: 'var(--color-teal)',
   },
   {

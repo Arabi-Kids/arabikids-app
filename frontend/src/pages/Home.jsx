@@ -42,7 +42,7 @@ export default function Home() {
               <Link to="/signup" className="btn btn-primary btn-chunky">
                 {t('home.startTrial')}
               </Link>
-              <Link to="/lessons/letters" className="btn btn-outline btn-chunky">
+              <Link to="/play/letters" className="btn btn-outline btn-chunky">
                 {t('home.tryLetters')}
               </Link>
             </div>

@@ -267,3 +267,25 @@
 .tb-pack .tb-sticker { width: 74px; height: 74px; border-width: 3px; box-shadow: 0 0 0 3px var(--tb-ink), 0 4px 0 3px var(--tb-ink); }
 .tb-pack .tb-sticker.is-empty { font-size: 28px; box-shadow: 0 0 0 3px #ffffff99; }
 .tb-pack.is-locked { opacity: .75; }
+
+/* ---- Islamic topics hub ------------------------------------------------- */
+.tb-duo { display: flex; align-items: flex-end; flex: none; }
+.tb-duo > :last-child { margin-inline-start: -14px; }
+.tb-topics { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; }
+.tb-topic { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; padding: 12px 8px 14px; border-radius: 30px; background: var(--c); box-shadow: 0 8px 0 var(--tb-ink), inset 0 -10px 0 var(--d), inset 0 8px 0 #ffffff55; color: #fff; text-decoration: none; text-align: center; }
+.tb-topic-art { display: grid; place-items: center; width: 92px; height: 92px; border-radius: 50%; background: #fff; border: 4px solid var(--tb-ink); }
+.tb-topic-name { font-size: 18px; font-weight: 700; line-height: 1.15; text-shadow: 0 2px 0 var(--d); }
+.tb-topic-tag { position: absolute; left: 8px; top: 8px; background: #fff; color: var(--tb-ink); border: 3px solid var(--tb-ink); border-radius: 999px; font-size: 13px; font-weight: 700; padding: 1px 9px; }
+.tb-topic-lock { position: absolute; right: 8px; top: 8px; width: 34px; height: 34px; border-radius: 50%; background: var(--tb-ink); color: #fff; display: grid; place-items: center; }
+.tb-topic-lock svg { width: 18px; height: 18px; }
+.tb-topic.is-locked { filter: saturate(.45) brightness(.95); }
+
+/* ---- One Islamic topic: the classic flows inside a white toy-box panel ---- */
+.tb-islam { --c: #fff; display: block; color: var(--tb-ink); padding: 14px 12px 18px; font-family: 'Fredoka', sans-serif; }
+.tb-islam h2, .tb-islam h3, .tb-islam h4 { color: var(--tb-ink); font-family: 'Fredoka', sans-serif; }
+.tb-islam .card { border: 3px solid var(--tb-ink); border-radius: 22px; padding: 14px; }
+.tb-islam .lesson-step-dot { background: #e4def5; border: 2px solid var(--tb-ink); }
+.tb-islam .lesson-step-dot.active { background: var(--tb-pink); }
+.tb-islam .lesson-step-dot.done { background: var(--tb-yellow); }
+.tb-islam button[style*="border-radius: 20px"] { border-color: var(--tb-ink) !important; border-width: 3px !important; box-shadow: 0 4px 0 var(--tb-ink); background: #fff7e0 !important; }
+.tb-islam .arabic-text { color: var(--tb-ink); }

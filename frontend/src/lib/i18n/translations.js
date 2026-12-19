@@ -116,8 +116,8 @@ export const translations = {
       whatsNewTitle: "What's new with ArabiKids",
       whatsNewSubtitle: 'Meet Hudi, Amir and Nur, three friends who guide your child through our newest lessons.',
       whatsNew: [
-        { title: 'Islamic Practical Life', desc: 'Learn wudu step by step, the order of prayer, everyday du’as, good manners, and the morning and evening adhkar, with Amir and Nur guiding your child.', to: '/lessons/practical', cta: 'Explore Practical Life' },
-        { title: 'Interactive letters with Hudi', desc: 'All 28 letters with colourful animated pictures, sounds, tracing and games, with Hudi by your side.', to: '/lessons/letters', cta: 'Start with the letters' },
+        { title: 'Islamic Practical Life', desc: 'Learn wudu step by step, the order of prayer, everyday du’as, good manners, and the morning and evening adhkar, with Amir and Nur guiding your child.', to: '/play/islam', cta: 'Explore Practical Life' },
+        { title: 'Interactive letters with Hudi', desc: 'All 28 letters with colourful animated pictures, sounds, tracing and games, with Hudi by your side.', to: '/play/letters', cta: 'Start with the letters' },
         { title: 'Voices and music', desc: 'Friendly voices in English, Arabic and Malay, plus calm background music that children can switch off.', to: '/lessons', cta: 'See the lessons' },
       ],
       ctaTitle: 'Give your child the gift of understanding the Quran',
@@ -1208,8 +1208,8 @@ export const translations = {
       whatsNewTitle: 'ما الجديد؟',
       whatsNewSubtitle: 'تعرّفوا إلى هدهد وأمير ونور، ثلاثة أصدقاء يرافقون طفلكم في أحدث دروسنا.',
       whatsNew: [
-        { title: 'الحياة الإسلامية العملية', desc: 'تعلّموا الوضوء خطوة بخطوة، وترتيب الصلاة، والأدعية اليومية، وآداب السلوك، وأذكار الصباح والمساء، مع الرفيقين أمير ونور.', to: '/lessons/practical', cta: 'اكتشفوا الحياة العملية' },
-        { title: 'حروف تفاعلية مع هدهد', desc: 'الحروف الثمانية والعشرون بصور ملوّنة متحركة وأصوات وتتبّع وألعاب، برفقة هدهد.', to: '/lessons/letters', cta: 'ابدأوا بالحروف' },
+        { title: 'الحياة الإسلامية العملية', desc: 'تعلّموا الوضوء خطوة بخطوة، وترتيب الصلاة، والأدعية اليومية، وآداب السلوك، وأذكار الصباح والمساء، مع الرفيقين أمير ونور.', to: '/play/islam', cta: 'اكتشفوا الحياة العملية' },
+        { title: 'حروف تفاعلية مع هدهد', desc: 'الحروف الثمانية والعشرون بصور ملوّنة متحركة وأصوات وتتبّع وألعاب، برفقة هدهد.', to: '/play/letters', cta: 'ابدأوا بالحروف' },
         { title: 'أصوات وموسيقى', desc: 'أصوات ودودة بالإنجليزية والعربية والملايوية، وموسيقى هادئة في الخلفية يمكن للطفل إيقافها.', to: '/lessons', cta: 'شاهدوا الدروس' },
       ],
       ctaTitle: 'امنح طفلك هدية فهم القرآن',
@@ -2300,8 +2300,8 @@ export const translations = {
       whatsNewTitle: 'Apa yang baharu di ArabiKids',
       whatsNewSubtitle: 'Kenali Hudi, Amir dan Nur, tiga sahabat yang menemani anak anda dalam pelajaran terbaharu kami.',
       whatsNew: [
-        { title: 'Kehidupan Islam Praktikal', desc: 'Belajar wuduk langkah demi langkah, susunan solat, doa harian, adab, serta zikir pagi dan petang bersama pemandu mesra Amir dan Nur.', to: '/lessons/practical', cta: 'Terokai Kehidupan Praktikal' },
-        { title: 'Huruf interaktif bersama Hudi', desc: 'Semua 28 huruf dengan gambar animasi berwarna, bunyi, latihan menulis dan permainan, ditemani Hudi.', to: '/lessons/letters', cta: 'Mula dengan huruf' },
+        { title: 'Kehidupan Islam Praktikal', desc: 'Belajar wuduk langkah demi langkah, susunan solat, doa harian, adab, serta zikir pagi dan petang bersama pemandu mesra Amir dan Nur.', to: '/play/islam', cta: 'Terokai Kehidupan Praktikal' },
+        { title: 'Huruf interaktif bersama Hudi', desc: 'Semua 28 huruf dengan gambar animasi berwarna, bunyi, latihan menulis dan permainan, ditemani Hudi.', to: '/play/letters', cta: 'Mula dengan huruf' },
         { title: 'Suara dan muzik', desc: 'Suara mesra dalam bahasa Inggeris, Arab dan Melayu, serta muzik latar yang tenang yang boleh dimatikan oleh kanak-kanak.', to: '/lessons', cta: 'Lihat pelajaran' },
       ],
       ctaTitle: 'Berikan anak anda hadiah memahami Al-Quran',

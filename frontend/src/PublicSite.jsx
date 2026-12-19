@@ -1,4 +1,4 @@
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { LanguageProvider } from './context/LanguageContext.jsx';
 import { ActiveChildProvider } from './context/ActiveChildContext.jsx';
@@ -26,12 +26,9 @@ import QuranPillarHub from './pages/QuranPillarHub.jsx';
 import QuranUnit from './pages/QuranUnit.jsx';
 import ComingSoonPillar from './pages/ComingSoonPillar.jsx';
 import StageLessons from './pages/StageLessons.jsx';
-import LetterLoopHub from './pages/LetterLoopHub.jsx';
 import LetterLoop from './pages/LetterLoop.jsx';
-import LetterStage from './pages/LetterStage.jsx';
 import LetterStageTest from './pages/LetterStageTest.jsx';
 import LetterStagePrint from './pages/LetterStagePrint.jsx';
-import PracticalLifeHub from './pages/PracticalLifeHub.jsx';
 import PracticalStage from './pages/PracticalStage.jsx';
 import Lesson from './pages/Lesson.jsx';
 import StageCheckpoint from './pages/StageCheckpoint.jsx';
@@ -50,9 +47,17 @@ import KidLetter from './pages/kid/KidLetter.jsx';
 import KidStageTest from './pages/kid/KidStageTest.jsx';
 import KidTogether from './pages/kid/KidTogether.jsx';
 import KidStickers from './pages/kid/KidStickers.jsx';
+import KidIslam from './pages/kid/KidIslam.jsx';
+import KidIslamStage from './pages/kid/KidIslamStage.jsx';
 import PlayReport from './components/PlayReport.jsx';
 
 // Kid screens (Design B) are full-screen: no site navbar or footer.
+/** Old page moved: fills :params from the current URL into `to` and redirects. */
+function MovedTo({ to }) {
+  const params = useParams();
+  return <Navigate to={to.replace(/:(\w+)/g, (_, k) => params[k] ?? '')} replace />;
+}
+
 function useKidScreen() {
   return useLocation().pathname.startsWith('/play');
 }
@@ -76,6 +81,8 @@ export default function PublicSite() {
               <Route path="/play/letters/stage/:stageNo/test" element={<KidStageTest />} />
               <Route path="/play/together" element={<KidTogether />} />
               <Route path="/play/stickers" element={<KidStickers />} />
+              <Route path="/play/islam" element={<KidIslam />} />
+              <Route path="/play/islam/:stageNo" element={<KidIslamStage />} />
               <Route path="/how-it-works" element={<HowItWorks />} />
               <Route path="/pricing" element={<Pricing />} />
               <Route path="/checkout" element={<CheckoutStatus />} />
@@ -118,16 +125,9 @@ export default function PublicSite() {
                   </ProtectedRoute>
                 }
               />
-              <Route path="/lessons/letters" element={<LetterLoopHub />} />
-              <Route path="/lessons/letters/stage/:stageNo" element={<LetterStage />} />
-              <Route
-                path="/lessons/letters/stage/:stageNo/test"
-                element={
-                  <ProtectedRoute>
-                    <LetterStageTest />
-                  </ProtectedRoute>
-                }
-              />
+              <Route path="/lessons/letters" element={<Navigate to="/play/letters" replace />} />
+              <Route path="/lessons/letters/stage/:stageNo" element={<Navigate to="/play/letters" replace />} />
+              <Route path="/lessons/letters/stage/:stageNo/test" element={<MovedTo to="/play/letters/stage/:stageNo/test" />} />
               <Route
                 path="/lessons/letters/stage/:stageNo/print/:kind"
                 element={
@@ -136,23 +136,10 @@ export default function PublicSite() {
                   </ProtectedRoute>
                 }
               />
-              <Route
-                path="/lessons/letters/:letterNo"
-                element={
-                  <ProtectedRoute>
-                    <LetterLoop />
-                  </ProtectedRoute>
-                }
-              />
-              <Route path="/lessons/practical" element={<PracticalLifeHub />} />
-              <Route
-                path="/lessons/practical/stage/:stageNo"
-                element={
-                  <ProtectedRoute>
-                    <PracticalStage />
-                  </ProtectedRoute>
-                }
-              />
+              <Route path="/lessons/letters/:letterNo" element={<MovedTo to="/play/letters/:letterNo" />} />
+              {/* Islamic topics and letters moved to the Design B play screens. */}
+              <Route path="/lessons/practical" element={<Navigate to="/play/islam" replace />} />
+              <Route path="/lessons/practical/stage/:stageNo" element={<MovedTo to="/play/islam/:stageNo" />} />
               {/* Dev-only (dead-code-eliminated from production builds): the
                   same pages without the login wall, fed by the local content
                   fixture, for previewing before the DB migration has run. */}

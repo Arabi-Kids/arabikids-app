@@ -14,12 +14,14 @@ import { playTap } from '../../lib/sounds.js';
 import { buildFeed, ageInYears } from '../../lib/kidFeed.js';
 import { getMissed } from '../../lib/missedLetters.js';
 import { getRewards, STARS_PER_PACK } from '../../lib/rewards.js';
+import { ISLAM_STAGES, ISLAM_ART } from './KidIslam.jsx';
+import AnimalArt from '../../components/animals/AnimalArt.jsx';
 import '../../styles/toybox.css';
 
 const COPY = {
-  en: { play: 'Play', sing: 'Sing', together: 'Together', learn: 'Learn', soon: 'Soon', playWith: 'Play with Hudi', today: "Today's games", hi: (n) => (n ? `Salaam ${n}! Let's play!` : "Salaam! Let's play!"), letter: (n) => `Letter ${n}`, song: 'Song', stars: (n) => `${n} of 5 stars`, grown: 'Grown-ups', book: 'My stickers' },
-  ms: { play: 'Main', sing: 'Nyanyi', together: 'Bersama', learn: 'Belajar', soon: 'Nanti', playWith: 'Main dengan Hudi', today: 'Permainan hari ini', hi: (n) => (n ? `Salam ${n}! Jom main!` : 'Salam! Jom main!'), letter: (n) => `Huruf ${n}`, song: 'Lagu', stars: (n) => `${n} daripada 5 bintang`, grown: 'Orang dewasa', book: 'Pelekat saya' },
-  ar: { play: 'العب', sing: 'غنِّ', together: 'معًا', learn: 'تعلَّم', soon: 'قريبًا', playWith: 'العب مع هُدهُد', today: 'ألعاب اليوم', hi: (n) => (n ? `السلام عليكم يا ${n}! هيا نلعب!` : 'السلام عليكم! هيا نلعب!'), letter: (n) => `الحرف ${n}`, song: 'أنشودة', stars: (n) => `${n} من 5 نجوم`, grown: 'للكبار', book: 'ملصقاتي' },
+  en: { play: 'Play', sing: 'Sing', together: 'Together', learn: 'Islam', soon: 'Soon', playWith: 'Play with Hudi', today: "Today's games", hi: (n) => (n ? `Salaam ${n}! Let's play!` : "Salaam! Let's play!"), letter: (n) => `Letter ${n}`, song: 'Song', stars: (n) => `${n} of 5 stars`, grown: 'Grown-ups', book: 'My stickers' },
+  ms: { play: 'Main', sing: 'Nyanyi', together: 'Bersama', learn: 'Islam', soon: 'Nanti', playWith: 'Main dengan Hudi', today: 'Permainan hari ini', hi: (n) => (n ? `Salam ${n}! Jom main!` : 'Salam! Jom main!'), letter: (n) => `Huruf ${n}`, song: 'Lagu', stars: (n) => `${n} daripada 5 bintang`, grown: 'Orang dewasa', book: 'Pelekat saya' },
+  ar: { play: 'العب', sing: 'غنِّ', together: 'معًا', learn: 'الإسلام', soon: 'قريبًا', playWith: 'العب مع هُدهُد', today: 'ألعاب اليوم', hi: (n) => (n ? `السلام عليكم يا ${n}! هيا نلعب!` : 'السلام عليكم! هيا نلعب!'), letter: (n) => `الحرف ${n}`, song: 'أنشودة', stars: (n) => `${n} من 5 نجوم`, grown: 'للكبار', book: 'ملصقاتي' },
 };
 const FEED = {
   en: { practice: 'Practice', new: 'New', replay: { find: 'Find', trace: 'Trace', vowels: 'Sounds' }, song: 'Song', islam: 'Wudu & prayer', min: (m) => `${m} min` },
@@ -48,7 +50,8 @@ function Hear({ text, lang }) {
 }
 
 export default function KidHome() {
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
+  const islamNames = t('interactive.practical.stageNames') ?? {};
   const c = COPY[language] ?? COPY.en;
   const { isPaid, isAdmin } = useAuth();
   const { index, completed, passed, loading, activeChild } = useLetterStages();
@@ -63,7 +66,7 @@ export default function KidHome() {
   // Today's feed: short activities picked for this child (missed, new, replays, song, Islamic life).
   const f = FEED[language] ?? FEED.en;
   const feed = useMemo(
-    () => buildFeed({ letters, done, canOpen, missed: getMissed(activeChild?.id), age: ageInYears(activeChild?.dateOfBirth), childId: activeChild?.id }),
+    () => buildFeed({ letters, done, canOpen, missed: getMissed(activeChild?.id), age: ageInYears(activeChild?.dateOfBirth), childId: activeChild?.id, islamStages: entitled ? ISLAM_STAGES : [1] }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [letters, done, passed, activeChild?.id, entitled]
   );
@@ -83,7 +86,7 @@ export default function KidHome() {
     { key: 'play', label: c.play, to: '/play/letters', c: 'var(--tb-pink)', d: 'var(--tb-pink-d)', glyph: <span lang="ar">ب</span> },
     { key: 'sing', label: c.sing, to: next ? `/play/letters/${next.orderIndex}?stop=sing` : '/play/letters', c: 'var(--tb-gold)', d: 'var(--tb-gold-d)', glyph: <NoteIcon className="" /> },
     { key: 'together', label: c.together, to: '/play/together', c: 'var(--tb-teal)', d: 'var(--tb-teal-d)', glyph: <FriendsIcon /> },
-    { key: 'learn', label: c.learn, to: '/lessons/practical', c: 'var(--tb-violet)', d: 'var(--tb-violet-d)', glyph: <span lang="ar">أ</span> },
+    { key: 'learn', label: c.learn, to: '/play/islam', c: 'var(--tb-violet)', d: 'var(--tb-violet-d)', glyph: <AnimalArt name="mosque" size={74} /> },
   ];
 
   if (loading) return <div className="tb"><div className="tb-loading">…</div></div>;
@@ -133,13 +136,13 @@ export default function KidHome() {
       <div className="tb-feed">
         {feed.map((card) => {
           const label =
-            card.kind === 'replay' ? f.replay[card.stop] : card.kind === 'new' || card.kind === 'practice' ? card.letter.sublabel ?? c.letter(card.letter.orderIndex) : f[card.kind];
+            card.kind === 'replay' ? f.replay[card.stop] : card.kind === 'new' || card.kind === 'practice' ? card.letter.sublabel ?? c.letter(card.letter.orderIndex) : card.kind === 'islam' ? islamNames[card.stage] ?? f.islam : f[card.kind];
           const badge = card.kind === 'practice' ? f.practice : card.kind === 'new' ? f.new : null;
           return (
             <Link key={card.key} to={card.to} className="tb-fcard tb-press" style={{ '--c': FEED_COLORS[card.kind] }} onClick={playTap}>
               {badge && <span className="tb-fbadge">{badge}</span>}
               <span className="tb-fart">
-                {card.kind === 'song' ? <NoteIcon /> : card.kind === 'islam' ? <CharacterAvatar id={avatarId === 'nur' ? 'nur' : 'amir'} state="wave" size={64} /> : <span lang="ar">{primaryGlyph(card.letter.label ?? '')}</span>}
+                {card.kind === 'song' ? <NoteIcon /> : card.kind === 'islam' ? <AnimalArt name={ISLAM_ART[card.stage]} size={62} /> : <span lang="ar">{primaryGlyph(card.letter.label ?? '')}</span>}
               </span>
               <span className="tb-flabel">{label}</span>
               <span className="tb-fmin">{f.min(FEED_MIN[card.kind])}</span>

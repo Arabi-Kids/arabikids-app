@@ -22,7 +22,7 @@ export function ageInYears(dob) {
  * stage test; age: years or null; childId for the seed. Returns up to 6 cards:
  * { key, kind: 'practice'|'new'|'replay'|'song'|'islam', letter?, stop?, to }
  */
-export function buildFeed({ letters, done, canOpen, missed = [], age = null, childId = 'guest', today = new Date() }) {
+export function buildFeed({ letters, done, canOpen, missed = [], age = null, childId = 'guest', islamStages = [1], today = new Date() }) {
   const rnd = seeded(`${today.toISOString().slice(0, 10)}-${childId}`);
   const young = age != null && age < 4;
   // Short single stops that suit the age: little ones trace, find and sing;
@@ -59,8 +59,9 @@ export function buildFeed({ letters, done, canOpen, missed = [], age = null, chi
   const songLetter = next ?? pick(replayPool, rnd);
   if (songLetter) add({ key: `song-${songLetter.id}`, kind: 'song', letter: songLetter, stop: 'sing', to: `/play/letters/${songLetter.orderIndex}?stop=sing` });
 
-  // 5. Islamic practical life (wudu, prayer, du'as): the hub is open to everyone.
-  add({ key: 'islam-1', kind: 'islam', to: '/lessons/practical' });
+  // 5. One Islamic topic (wudu, prayer, du'as, adhkar), a different one each day.
+  const islam = pick(islamStages, rnd) ?? 1;
+  add({ key: `islam-${islam}`, kind: 'islam', stage: islam, to: `/play/islam/${islam}` });
 
   // Fill any gap with another replay.
   for (let i = 0; cards.length < 6 && i < 6 && replayPool.length; i += 1) {
