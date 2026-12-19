@@ -46,11 +46,11 @@ export default function Navbar() {
       <div className="container navbar-inner">
         <Link
           to="/"
-          style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '1.4rem', color: 'var(--color-blue)' }}
+          style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '1.4rem', color: 'var(--nav-ink, var(--color-blue))' }}
           onClick={closeMenu}
         >
           <HudMascot pose="mark" size={34} />
-          Arabi<span style={{ color: 'var(--color-gold)' }}>Kids</span>
+          Arabi<span style={{ color: 'var(--nav-accent, var(--color-gold))' }}>Kids</span>
         </Link>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
@@ -69,7 +69,7 @@ export default function Navbar() {
                 cursor: 'pointer',
                 fontSize: '0.9rem',
                 padding: '4px 2px',
-                color: 'var(--color-blue)',
+                color: 'var(--nav-ink, var(--color-blue))',
                 fontWeight: 700,
                 maxWidth: 52,
               }}
@@ -92,7 +92,7 @@ export default function Navbar() {
               fontSize: '1.3rem',
               lineHeight: 1,
               padding: 4,
-              color: 'var(--color-blue)',
+              color: 'var(--nav-ink, var(--color-blue))',
             }}
           >
             {muted ? '🔇' : '🔊'}

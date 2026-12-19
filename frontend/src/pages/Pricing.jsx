@@ -137,7 +137,7 @@ export default function Pricing() {
             className="card"
             style={{
               textAlign: 'center',
-              border: plan.highlight ? '3px solid var(--color-gold)' : 'none',
+              border: plan.highlight ? '3px solid var(--color-gold)' : undefined,
               position: 'relative',
             }}
           >

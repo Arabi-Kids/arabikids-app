@@ -5,7 +5,7 @@ import Seo from '../components/Seo.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 
 const FEATURE_ICONS = [BookIcon, PathIcon, TargetIcon, DeviceIcon, StarSparkleIcon];
-const FEATURE_ACCENTS = ['var(--color-blue)', 'var(--color-teal)', 'var(--color-gold)', 'var(--color-orange)', 'var(--color-purple)'];
+const FEATURE_ACCENTS = ['var(--accent-1, var(--color-blue))', 'var(--color-teal)', 'var(--color-gold)', 'var(--color-orange)', 'var(--color-purple)'];
 
 export default function Home() {
   const { t } = useLanguage();
@@ -61,7 +61,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section style={{ background: 'var(--color-blue-dark)', padding: '22px 0' }}>
+      <section className="home-trust" style={{ background: 'var(--color-blue-dark)', padding: '22px 0' }}>
         <div
           className="container"
           style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 16, textAlign: 'center' }}
@@ -318,7 +318,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section style={{ background: 'var(--color-green)', color: '#fff', padding: '60px 0' }}>
+      <section className="home-cta" style={{ background: 'var(--color-green)', color: '#fff', padding: '60px 0' }}>
         <div className="container" style={{ textAlign: 'center' }}>
           <h2 style={{ fontSize: '2rem', fontWeight: 900, marginBottom: 12 }}>
             {t('home.ctaTitle')}
@@ -326,7 +326,7 @@ export default function Home() {
           <p style={{ maxWidth: 600, margin: '0 auto 28px', opacity: 0.9 }}>
             {t('home.ctaSub')}
           </p>
-          <Link to="/signup" className="btn btn-chunky" style={{ background: 'var(--color-gold)', color: '#fff', boxShadow: '0 5px 0 #8a6708' }}>
+          <Link to="/signup" className="btn btn-primary btn-chunky">
             {t('home.startTrial')}
           </Link>
         </div>

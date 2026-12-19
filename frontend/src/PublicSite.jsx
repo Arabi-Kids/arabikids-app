@@ -1,4 +1,5 @@
 import { Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom';
+import './styles/site.css';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { LanguageProvider } from './context/LanguageContext.jsx';
 import { ActiveChildProvider } from './context/ActiveChildContext.jsx';
@@ -64,13 +65,26 @@ function useKidScreen() {
 function SiteChrome({ children }) {
   return useKidScreen() ? null : children;
 }
+// The Arabic course (older kids & adults) gets the calm look; every other
+// non-kid page gets the new parent look. See styles/site.css.
+function useSiteLook() {
+  const path = useLocation().pathname;
+  return /^\/lessons\/(curriculum|stage|level)(\/|$)/.test(path) ? 'site-calm' : 'site-new';
+}
+function SiteFrame({ children }) {
+  return (
+    <div className={useSiteLook()} style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+      {children}
+    </div>
+  );
+}
 
 export default function PublicSite() {
   return (
+    <SiteFrame>
     <AuthProvider>
       <LanguageProvider>
       <ActiveChildProvider>
-        <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
           <SiteChrome><Navbar /></SiteChrome>
           <main style={{ flex: 1 }}>
             <Routes>
@@ -224,9 +238,9 @@ export default function PublicSite() {
           <SiteChrome><Footer /></SiteChrome>
           <AddToHomeScreen />
           <SessionPacingReminder />
-        </div>
       </ActiveChildProvider>
       </LanguageProvider>
     </AuthProvider>
+    </SiteFrame>
   );
 }

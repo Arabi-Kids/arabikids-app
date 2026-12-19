@@ -5,7 +5,7 @@ import { useLanguage } from '../context/LanguageContext.jsx';
 export default function Footer() {
   const { t } = useLanguage();
   return (
-    <footer style={{ background: 'var(--color-blue)', color: '#fff', marginTop: 60, padding: '32px 0' }}>
+    <footer style={{ background: 'var(--footer-bg, var(--color-blue))', color: '#fff', marginTop: 60, padding: '32px 0' }}>
       <div
         className="container"
         style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16 }}
