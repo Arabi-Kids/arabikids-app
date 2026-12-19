@@ -50,6 +50,7 @@ import KidLetter from './pages/kid/KidLetter.jsx';
 import KidStageTest from './pages/kid/KidStageTest.jsx';
 import KidTogether from './pages/kid/KidTogether.jsx';
 import KidStickers from './pages/kid/KidStickers.jsx';
+import PlayReport from './components/PlayReport.jsx';
 
 // Kid screens (Design B) are full-screen: no site navbar or footer.
 function useKidScreen() {
@@ -159,6 +160,7 @@ export default function PublicSite() {
               {import.meta.env.DEV && <Route path="/dev/stage/:stageNo/test" element={<LetterStageTest />} />}
               {import.meta.env.DEV && <Route path="/dev/stage/:stageNo/print/:kind" element={<LetterStagePrint />} />}
               {import.meta.env.DEV && <Route path="/dev/practical/stage/:stageNo" element={<PracticalStage />} />}
+              {import.meta.env.DEV && <Route path="/dev/play-report" element={<div className="container" style={{ padding: '48px 0' }}><PlayReport childId={null} /></div>} />}
               <Route path="/lessons/coming-soon/:pillarKey" element={<ComingSoonPillar />} />
               <Route
                 path="/lessons/stage/:stageId"
