@@ -5,6 +5,14 @@ import { useActiveChild } from '../context/ActiveChildContext.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { getLessonDetail, completeLessonForChild, getStageVocabulary, logReviewActivity } from '../lib/db.js';
 import { badgeInfo } from '../lib/badges.js';
+import { STARS_PER_PACK, packName } from '../lib/rewards.js';
+
+// Star line on the "lesson complete" card (stars come from complete_progress).
+const STAR_COPY = {
+  en: { star: '+1 star', toPack: '{n} more for a sticker pack', pack: 'New sticker pack: {name}', see: 'See stickers' },
+  ms: { star: '+1 bintang', toPack: '{n} lagi untuk pek pelekat', pack: 'Pek pelekat baharu: {name}', see: 'Lihat pelekat' },
+  ar: { star: '+1 نجمة', toPack: 'باقي {n} لحزمة ملصقات', pack: 'حزمة ملصقات جديدة: {name}', see: 'شاهد الملصقات' },
+};
 import HudMascot from '../components/HudMascot.jsx';
 import SpeakButton from '../components/SpeakButton.jsx';
 import LetterTraceCanvas from '../components/LetterTraceCanvas.jsx';
@@ -73,6 +81,7 @@ export default function Lesson() {
   const [submitting, setSubmitting] = useState(false);
   const [completed, setCompleted] = useState(false);
   const [newBadges, setNewBadges] = useState([]);
+  const [reward, setReward] = useState(null);
   const [vocabPool, setVocabPool] = useState([]);
   const [isCheering, triggerCheer] = useCelebrate();
 
@@ -113,6 +122,7 @@ export default function Lesson() {
     try {
       const result = await completeLessonForChild({ childId: activeChild.id, lessonId: lesson.id });
       setNewBadges(result?.newBadges ?? []);
+      setReward(result?.reward ?? null);
       setCompleted(true);
       playCelebration();
       triggerCheer();
@@ -649,6 +659,23 @@ export default function Lesson() {
             <p style={{ margin: 0 }}>
               {lesson.checkpointDue ? t('lesson.checkpointDueMsg') : t('lesson.readyNextLesson')}
             </p>
+            {reward?.star && (() => {
+              const sc = STAR_COPY[language] ?? STAR_COPY.en;
+              const toPack = STARS_PER_PACK - (reward.stars % STARS_PER_PACK);
+              return (
+                <p className="lesson-star" style={{ margin: '12px 0 0', fontWeight: 700 }}>
+                  <span aria-hidden="true">⭐</span> {sc.star}
+                  {reward.pack ? (
+                    <>
+                      {' · '}{sc.pack.replace('{name}', packName(reward.pack, language))}{' · '}
+                      <Link to="/play/stickers" style={{ color: 'var(--color-gold)' }}>{sc.see}</Link>
+                    </>
+                  ) : (
+                    <span style={{ fontWeight: 600, color: 'var(--ink-soft, #6b7a8a)' }}>{' · '}{sc.toPack.replace('{n}', toPack)}</span>
+                  )}
+                </p>
+              );
+            })()}
             {newBadges.length > 0 && (
               <div style={{ margin: '16px 0 0' }}>
                 {newBadges.map((code) => (

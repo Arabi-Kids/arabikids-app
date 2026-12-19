@@ -74,3 +74,37 @@ export async function completeActivity(childId, itemId, score = 100) {
     return { star: false };
   }
 }
+
+/**
+ * Qur'an units ('quran') and Arabic course lessons ('lesson') keep their own
+ * progress tables; the complete_progress RPC (supabase/add_progress_stars.sql)
+ * saves the completion there and gives a star the first time.
+ * Resolves { star, stars?, pack?, stickers? }, or null when the RPC is not
+ * available - the caller then saves progress the old way.
+ */
+export async function completeProgress(childId, kind, ref, score = 100) {
+  if (isFixtureMode) {
+    const f = fxRead();
+    const key = `${kind}-${ref}`;
+    if (f.done.includes(key)) return { star: false };
+    f.done.push(key);
+    f.stars += 1;
+    let out = { star: true, stars: f.stars };
+    if (Math.floor(f.stars / STARS_PER_PACK) > f.packs && PACKS[f.packs]) {
+      const pack = PACKS[f.packs];
+      f.packs += 1;
+      f.stickers = [...new Set([...f.stickers, ...pack.stickers])];
+      out = { ...out, pack: pack.id, stickers: pack.stickers };
+    }
+    fxWrite(f);
+    return out;
+  }
+  if (!childId) return null;
+  try {
+    const { data, error } = await supabase.rpc('complete_progress', { p_child: childId, p_kind: kind, p_ref: ref, p_score: score });
+    if (error) throw error;
+    return data ?? { star: false };
+  } catch {
+    return null;
+  }
+}

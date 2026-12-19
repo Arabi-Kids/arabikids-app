@@ -2,9 +2,11 @@
 // New ayah: hear the reciter, then recite the ayahs learned so far. Whole surah:
 // recite from memory, then hear the reciter go through it all. Same data as classic.
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import CharacterAvatar from '../../components/characters/CharacterAvatar.jsx';
 import Confetti from '../../components/Confetti.jsx';
+import PackReveal from '../../components/kid/PackReveal.jsx';
+import { STARS_PER_PACK } from '../../lib/rewards.js';
 import { StarIcon, SpeakerIcon, PlayIcon } from '../../components/kid/KidIcons.jsx';
 import { useActiveChild } from '../../context/ActiveChildContext.jsx';
 import { useLanguage } from '../../context/LanguageContext.jsx';
@@ -17,19 +19,19 @@ const COPY = {
   en: {
     back: 'Back', listenNew: 'A new ayah! Tap it to hear it.', recite: 'Now say all your ayahs. Tap one to check.',
     wholeHi: (n) => `Can you say all ${n} ayahs? Try first, then listen.`, playAll: 'Hear the whole surah', playing: 'Playing…',
-    said: 'I said it!', done: 'Masha Allah!', next: 'Next', all: 'All surahs', again: 'Play again',
+    said: 'I said it!', done: 'Masha Allah!', star: 'Masha Allah! You earned a star!', toPack: '{n} more stars for a sticker pack', next: 'Next', all: 'All surahs', again: 'Play again',
     locked: 'This surah needs a plan. Ask a grown-up!', plan: 'For grown-ups', notFound: "We couldn't find this one.", ayah: (n) => `Ayah ${n}`,
   },
   ms: {
     back: 'Kembali', listenNew: 'Ayat baharu! Tekan untuk dengar.', recite: 'Sekarang baca semua ayatmu. Tekan untuk semak.',
     wholeHi: (n) => `Boleh baca semua ${n} ayat? Cuba dulu, kemudian dengar.`, playAll: 'Dengar seluruh surah', playing: 'Sedang main…',
-    said: 'Saya sudah baca!', done: 'Masya-Allah!', next: 'Seterusnya', all: 'Semua surah', again: 'Main lagi',
+    said: 'Saya sudah baca!', done: 'Masya-Allah!', star: 'Masya-Allah! Kamu dapat bintang!', toPack: '{n} bintang lagi untuk pek pelekat', next: 'Seterusnya', all: 'Semua surah', again: 'Main lagi',
     locked: 'Surah ini perlukan pelan. Tanya orang dewasa!', plan: 'Untuk orang dewasa', notFound: 'Tidak dijumpai.', ayah: (n) => `Ayat ${n}`,
   },
   ar: {
     back: 'رجوع', listenNew: 'آية جديدة! اضغط عليها لتسمعها.', recite: 'الآن اقرأ كل آياتك. اضغط على آية لتتأكد.',
     wholeHi: (n) => `هل تستطيع قراءة الآيات ${n} كلها؟ جرّب أولًا ثم استمع.`, playAll: 'استمع إلى السورة كاملة', playing: 'يُشغَّل…',
-    said: 'قرأتها!', done: 'ما شاء الله!', next: 'التالي', all: 'كل السور', again: 'العب مرة أخرى',
+    said: 'قرأتها!', done: 'ما شاء الله!', star: 'ما شاء الله! ربحت نجمة!', toPack: 'باقي {n} نجوم لحزمة ملصقات', next: 'التالي', all: 'كل السور', again: 'العب مرة أخرى',
     locked: 'هذه السورة تحتاج اشتراكًا. اسأل أحد الكبار!', plan: 'للكبار', notFound: 'لم نجدها.', ayah: (n) => `الآية ${n}`,
   },
 };
@@ -46,6 +48,9 @@ export default function KidQuranUnit() {
   const [playingAll, setPlayingAll] = useState(false);
   const [playing, setPlaying] = useState(null);
   const [finished, setFinished] = useState(false);
+  const [reward, setReward] = useState(null);
+  const [showPack, setShowPack] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     setState('loading');
@@ -81,7 +86,12 @@ export default function KidQuranUnit() {
   async function finish() {
     setFinished(true);
     playCelebration();
-    if (activeChild && unit) await completeQuranUnitForChild({ childId: activeChild.id, quranUnitId: unit.id }).catch(() => {});
+    setReward(null);
+    if (activeChild && unit) {
+      const r = await completeQuranUnitForChild({ childId: activeChild.id, quranUnitId: unit.id }).catch(() => null);
+      setReward(r);
+      setShowPack(!!r?.pack);
+    }
   }
 
   const surahName = unit?.title?.split(/\s+[—-]\s+/)[0] ?? '';
@@ -109,7 +119,18 @@ export default function KidQuranUnit() {
     );
   }
 
+  if (finished && reward?.pack && showPack) {
+    return (
+      <div className="tb" dir={dir}>
+        <Confetti active />
+        <PackReveal packId={reward.pack} stickers={reward.stickers ?? []} language={language}
+          onClose={() => setShowPack(false)} onBook={() => navigate('/play/stickers')} />
+      </div>
+    );
+  }
+
   if (finished) {
+    const toPack = reward?.star ? STARS_PER_PACK - (reward.stars % STARS_PER_PACK) : null;
     return (
       <div className="tb" dir={dir}>
         <Confetti active />
@@ -117,7 +138,8 @@ export default function KidQuranUnit() {
         <div className="tb-win">
           <StarIcon on className="tb-bigstar" />
           <CharacterAvatar id="hudi" state="cheer" size={150} />
-          <p className="tb-wintext">{c.done}</p>
+          <p className="tb-wintext">{reward?.star ? c.star : c.done}</p>
+          {toPack !== null && toPack < STARS_PER_PACK && <p className="tb-packhint">{c.toPack.replace('{n}', toPack).replace(/^1 more stars/, '1 more star')}</p>}
         </div>
         {nextUnit && <Link to={`/play/quran/${nextUnit.orderIndex}`} className="tb-test tb-press" onClick={playTap}>{c.next}</Link>}
         <div className="tb-two">

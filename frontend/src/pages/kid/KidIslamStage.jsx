@@ -158,7 +158,7 @@ export default function KidIslamStage() {
             <CharacterAvatar id={friend} state="cheer" size={100} />
           </span>
           <p className="tb-wintext">{!reward.star && activeChild ? c.doneAgain : c.done}</p>
-          {toPack !== null && toPack < STARS_PER_PACK && <p className="tb-packhint">{c.toPack.replace('{n}', toPack)}</p>}
+          {toPack !== null && toPack < STARS_PER_PACK && <p className="tb-packhint">{c.toPack.replace('{n}', toPack).replace(/^1 more stars/, '1 more star')}</p>}
           {error && <p className="tb-packhint">{error}</p>}
         </div>
         {n < ISLAM_STAGES.length && (
