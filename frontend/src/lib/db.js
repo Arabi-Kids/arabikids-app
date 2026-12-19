@@ -1033,3 +1033,11 @@ export async function getNotifications(limit = 20) {
   if (error) throw new Error(error.message);
   return data;
 }
+
+/** Qur'an units this child has finished (ids), for the done stars on the play screens. */
+export async function listQuranDoneIds(childId) {
+  if (!childId) return [];
+  const { data, error } = await supabase.from('child_quran_progress').select('quran_unit_id').eq('child_id', childId).not('completed_at', 'is', null);
+  if (error) throw new Error(error.message);
+  return data.map((r) => r.quran_unit_id);
+}

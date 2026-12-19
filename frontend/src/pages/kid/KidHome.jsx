@@ -19,9 +19,9 @@ import AnimalArt from '../../components/animals/AnimalArt.jsx';
 import '../../styles/toybox.css';
 
 const COPY = {
-  en: { play: 'Play', sing: 'Sing', together: 'Together', learn: 'Islam', soon: 'Soon', playWith: 'Play with Hudi', today: "Today's games", hi: (n) => (n ? `Salaam ${n}! Let's play!` : "Salaam! Let's play!"), letter: (n) => `Letter ${n}`, song: 'Song', stars: (n) => `${n} of 5 stars`, grown: 'Grown-ups', book: 'My stickers' },
-  ms: { play: 'Main', sing: 'Nyanyi', together: 'Bersama', learn: 'Islam', soon: 'Nanti', playWith: 'Main dengan Hudi', today: 'Permainan hari ini', hi: (n) => (n ? `Salam ${n}! Jom main!` : 'Salam! Jom main!'), letter: (n) => `Huruf ${n}`, song: 'Lagu', stars: (n) => `${n} daripada 5 bintang`, grown: 'Orang dewasa', book: 'Pelekat saya' },
-  ar: { play: 'العب', sing: 'غنِّ', together: 'معًا', learn: 'الإسلام', soon: 'قريبًا', playWith: 'العب مع هُدهُد', today: 'ألعاب اليوم', hi: (n) => (n ? `السلام عليكم يا ${n}! هيا نلعب!` : 'السلام عليكم! هيا نلعب!'), letter: (n) => `الحرف ${n}`, song: 'أنشودة', stars: (n) => `${n} من 5 نجوم`, grown: 'للكبار', book: 'ملصقاتي' },
+  en: { play: 'Play', sing: 'Sing', together: 'Together', learn: 'Islam', quran: "Qur'an", soon: 'Soon', playWith: 'Play with Hudi', today: "Today's games", hi: (n) => (n ? `Salaam ${n}! Let's play!` : "Salaam! Let's play!"), letter: (n) => `Letter ${n}`, song: 'Song', stars: (n) => `${n} of 5 stars`, grown: 'Grown-ups', book: 'My stickers' },
+  ms: { play: 'Main', sing: 'Nyanyi', together: 'Bersama', learn: 'Islam', quran: 'Al-Quran', soon: 'Nanti', playWith: 'Main dengan Hudi', today: 'Permainan hari ini', hi: (n) => (n ? `Salam ${n}! Jom main!` : 'Salam! Jom main!'), letter: (n) => `Huruf ${n}`, song: 'Lagu', stars: (n) => `${n} daripada 5 bintang`, grown: 'Orang dewasa', book: 'Pelekat saya' },
+  ar: { play: 'العب', sing: 'غنِّ', together: 'معًا', learn: 'الإسلام', quran: 'القرآن', soon: 'قريبًا', playWith: 'العب مع هُدهُد', today: 'ألعاب اليوم', hi: (n) => (n ? `السلام عليكم يا ${n}! هيا نلعب!` : 'السلام عليكم! هيا نلعب!'), letter: (n) => `الحرف ${n}`, song: 'أنشودة', stars: (n) => `${n} من 5 نجوم`, grown: 'للكبار', book: 'ملصقاتي' },
 };
 const FEED = {
   en: { practice: 'Practice', new: 'New', replay: { find: 'Find', trace: 'Trace', vowels: 'Sounds' }, song: 'Song', islam: 'Wudu & prayer', min: (m) => `${m} min` },
@@ -87,6 +87,7 @@ export default function KidHome() {
     { key: 'sing', label: c.sing, to: next ? `/play/letters/${next.orderIndex}?stop=sing` : '/play/letters', c: 'var(--tb-gold)', d: 'var(--tb-gold-d)', glyph: <NoteIcon className="" /> },
     { key: 'together', label: c.together, to: '/play/together', c: 'var(--tb-teal)', d: 'var(--tb-teal-d)', glyph: <FriendsIcon /> },
     { key: 'learn', label: c.learn, to: '/play/islam', c: 'var(--tb-violet)', d: 'var(--tb-violet-d)', glyph: <AnimalArt name="mosque" size={74} /> },
+    { key: 'quran', label: c.quran, to: '/play/quran', c: 'var(--tb-green)', d: '#4c9a2a', glyph: <span lang="ar">ق</span> },
   ];
 
   if (loading) return <div className="tb"><div className="tb-loading">…</div></div>;

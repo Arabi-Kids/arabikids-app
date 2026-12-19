@@ -38,7 +38,7 @@ export const PILLARS = [
     tagline: 'Progressive Surah recitation, word-by-word Qur’anic connections, and fluency checks.',
     icon: '🌙',
     status: 'live',
-    path: '/lessons/quran',
+    path: '/play/quran',
     accent: 'var(--color-orange)',
   },
 ];

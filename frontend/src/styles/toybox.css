@@ -289,3 +289,31 @@
 .tb-islam .lesson-step-dot.done { background: var(--tb-yellow); }
 .tb-islam button[style*="border-radius: 20px"] { border-color: var(--tb-ink) !important; border-width: 3px !important; box-shadow: 0 4px 0 var(--tb-ink); background: #fff7e0 !important; }
 .tb-islam .arabic-text { color: var(--tb-ink); }
+
+/* ---- Qur'an ------------------------------------------------------------- */
+.tb-surah-ar { font-size: 26px; font-weight: 700; text-shadow: 0 2px 0 var(--d); }
+.tb-ayahs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 12px; }
+.tb-ayah { position: relative; aspect-ratio: 1; border-radius: 50%; background: #fff; color: var(--tb-ink); display: grid; place-items: center; font-size: 26px; font-weight: 700; text-decoration: none; }
+.tb-wholesurah { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; padding: 10px; border-radius: 20px; background: var(--tb-yellow); color: var(--tb-ink); font-weight: 700; font-size: 18px; text-decoration: none; }
+.tb-wholesurah svg { width: 24px; height: 24px; }
+.tb-word { margin-top: 8px; }
+.tb-word-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; padding: 18px 14px 16px; border-radius: 28px; background: #fff; color: var(--tb-ink); font: inherit; text-align: center; }
+.tb-word-ar { font-size: 26px; line-height: 1.8; }
+.tb-word-en { font-size: 18px; font-weight: 700; }
+.tb-word-ref { font-size: 14px; color: #6b6480; }
+.tb-word-hear { position: absolute; top: 10px; right: 10px; width: 38px; height: 38px; border-radius: 50%; background: var(--tb-yellow); border: 3px solid var(--tb-ink); display: grid; place-items: center; }
+.tb-word-hear svg { width: 20px; height: 20px; }
+.tb-ayahcard { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; margin-top: 8px; padding: 18px 14px; border-radius: 30px; background: #fff7e0; color: var(--tb-ink); font: inherit; text-align: center; }
+.tb-ayahcard.is-on, .tb-ayahrow.is-on { background: var(--tb-yellow); }
+.tb-ayahcard-no { background: var(--tb-violet); color: #fff; border: 3px solid var(--tb-ink); border-radius: 999px; padding: 2px 12px; font-weight: 700; font-size: 15px; }
+.tb-ayahcard-ar { font-size: 34px; line-height: 1.9; }
+.tb-ayahcard-tr { font-size: 18px; font-weight: 700; font-style: italic; }
+.tb-ayahcard-en { font-size: 16px; color: #4a4360; }
+.tb-ayahlist { display: flex; flex-direction: column; gap: 10px; }
+.tb-ayahrow { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border-radius: 22px; background: #fff; color: var(--tb-ink); font: inherit; }
+.tb-ayahrow-no { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--tb-teal); color: #fff; border: 3px solid var(--tb-ink); display: grid; place-items: center; font-weight: 700; }
+.tb-ayahrow-ar { flex: 1; font-size: 22px; line-height: 1.8; text-align: right; }
+.tb-playall { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; font: 700 22px 'Fredoka', sans-serif; }
+.tb-playall svg { width: 24px; height: 24px; }
+.tb-tile:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: auto; min-height: 140px; }
+button.tb-test { width: 100%; font-family: 'Fredoka', sans-serif; }

@@ -22,8 +22,6 @@ import ThankYou from './pages/ThankYou.jsx';
 import AddChild from './pages/AddChild.jsx';
 import LessonHub from './pages/LessonHub.jsx';
 import ArabicCurriculumHub from './pages/ArabicCurriculumHub.jsx';
-import QuranPillarHub from './pages/QuranPillarHub.jsx';
-import QuranUnit from './pages/QuranUnit.jsx';
 import ComingSoonPillar from './pages/ComingSoonPillar.jsx';
 import StageLessons from './pages/StageLessons.jsx';
 import LetterLoop from './pages/LetterLoop.jsx';
@@ -49,6 +47,8 @@ import KidTogether from './pages/kid/KidTogether.jsx';
 import KidStickers from './pages/kid/KidStickers.jsx';
 import KidIslam from './pages/kid/KidIslam.jsx';
 import KidIslamStage from './pages/kid/KidIslamStage.jsx';
+import KidQuran from './pages/kid/KidQuran.jsx';
+import KidQuranUnit from './pages/kid/KidQuranUnit.jsx';
 import PlayReport from './components/PlayReport.jsx';
 
 // Kid screens (Design B) are full-screen: no site navbar or footer.
@@ -83,6 +83,8 @@ export default function PublicSite() {
               <Route path="/play/stickers" element={<KidStickers />} />
               <Route path="/play/islam" element={<KidIslam />} />
               <Route path="/play/islam/:stageNo" element={<KidIslamStage />} />
+              <Route path="/play/quran" element={<KidQuran />} />
+              <Route path="/play/quran/:orderIndex" element={<KidQuranUnit />} />
               <Route path="/how-it-works" element={<HowItWorks />} />
               <Route path="/pricing" element={<Pricing />} />
               <Route path="/checkout" element={<CheckoutStatus />} />
@@ -116,15 +118,8 @@ export default function PublicSite() {
                   content. */}
               <Route path="/lessons" element={<LessonHub />} />
               <Route path="/lessons/curriculum" element={<ArabicCurriculumHub />} />
-              <Route path="/lessons/quran" element={<QuranPillarHub />} />
-              <Route
-                path="/lessons/quran/unit/:orderIndex"
-                element={
-                  <ProtectedRoute>
-                    <QuranUnit />
-                  </ProtectedRoute>
-                }
-              />
+              <Route path="/lessons/quran" element={<Navigate to="/play/quran" replace />} />
+              <Route path="/lessons/quran/unit/:orderIndex" element={<MovedTo to="/play/quran/:orderIndex" />} />
               <Route path="/lessons/letters" element={<Navigate to="/play/letters" replace />} />
               <Route path="/lessons/letters/stage/:stageNo" element={<Navigate to="/play/letters" replace />} />
               <Route path="/lessons/letters/stage/:stageNo/test" element={<MovedTo to="/play/letters/stage/:stageNo/test" />} />
