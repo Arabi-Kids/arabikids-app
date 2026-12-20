@@ -38,7 +38,8 @@ if not found:
     print("MISMATCH", len(ids), "ids; got", [len(segments(-40, m)) for m in (0.3, 0.5, 0.9)]); sys.exit(1)
 for i, (a, b) in zip(ids, found):
     a, b = max(0, a - 0.15), min(dur, b + 0.25)
+    ln = b - a
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", str(rate), "-ac", "1", "-i", pcm,
-                    "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-af", "afade=t=out:st=%.3f:d=0.05" % (b - a - 0.05),
+                    "-af", f"atrim=start={a:.3f}:end={b:.3f},asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.02,afade=t=out:st={ln - 0.06:.3f}:d=0.06",
                     "-b:a", "96k", os.path.join(outdir, i + ".mp3")], check=True)
     print(i, f"{b - a:.2f}s")
