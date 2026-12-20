@@ -1,4 +1,5 @@
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom';
+import './styles/site.css';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { LanguageProvider } from './context/LanguageContext.jsx';
 import { ActiveChildProvider } from './context/ActiveChildContext.jsx';
@@ -22,16 +23,11 @@ import ThankYou from './pages/ThankYou.jsx';
 import AddChild from './pages/AddChild.jsx';
 import LessonHub from './pages/LessonHub.jsx';
 import ArabicCurriculumHub from './pages/ArabicCurriculumHub.jsx';
-import QuranPillarHub from './pages/QuranPillarHub.jsx';
-import QuranUnit from './pages/QuranUnit.jsx';
 import ComingSoonPillar from './pages/ComingSoonPillar.jsx';
 import StageLessons from './pages/StageLessons.jsx';
-import LetterLoopHub from './pages/LetterLoopHub.jsx';
 import LetterLoop from './pages/LetterLoop.jsx';
-import LetterStage from './pages/LetterStage.jsx';
 import LetterStageTest from './pages/LetterStageTest.jsx';
 import LetterStagePrint from './pages/LetterStagePrint.jsx';
-import PracticalLifeHub from './pages/PracticalLifeHub.jsx';
 import PracticalStage from './pages/PracticalStage.jsx';
 import Lesson from './pages/Lesson.jsx';
 import StageCheckpoint from './pages/StageCheckpoint.jsx';
@@ -44,17 +40,65 @@ import Account from './pages/Account.jsx';
 import Privacy from './pages/Privacy.jsx';
 import Terms from './pages/Terms.jsx';
 import NotFound from './pages/NotFound.jsx';
+import KidHome from './pages/kid/KidHome.jsx';
+import KidLetters from './pages/kid/KidLetters.jsx';
+import KidLetter from './pages/kid/KidLetter.jsx';
+import KidStageTest from './pages/kid/KidStageTest.jsx';
+import KidTogether from './pages/kid/KidTogether.jsx';
+import KidStickers from './pages/kid/KidStickers.jsx';
+import KidIslam from './pages/kid/KidIslam.jsx';
+import KidIslamStage from './pages/kid/KidIslamStage.jsx';
+import KidQuran from './pages/kid/KidQuran.jsx';
+import KidQuranUnit from './pages/kid/KidQuranUnit.jsx';
+import PlayReport from './components/PlayReport.jsx';
+
+// Kid screens (Design B) are full-screen: no site navbar or footer.
+/** Old page moved: fills :params from the current URL into `to` and redirects. */
+function MovedTo({ to }) {
+  const params = useParams();
+  return <Navigate to={to.replace(/:(\w+)/g, (_, k) => params[k] ?? '')} replace />;
+}
+
+function useKidScreen() {
+  return useLocation().pathname.startsWith('/play');
+}
+function SiteChrome({ children }) {
+  return useKidScreen() ? null : children;
+}
+// The Arabic course (older kids & adults) gets the calm look; every other
+// non-kid page gets the new parent look. See styles/site.css.
+function useSiteLook() {
+  const path = useLocation().pathname;
+  return /^\/lessons\/(curriculum|stage|level)(\/|$)/.test(path) ? 'site-calm' : 'site-new';
+}
+function SiteFrame({ children }) {
+  return (
+    <div className={useSiteLook()} style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+      {children}
+    </div>
+  );
+}
 
 export default function PublicSite() {
   return (
+    <SiteFrame>
     <AuthProvider>
       <LanguageProvider>
       <ActiveChildProvider>
-        <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
-          <Navbar />
+          <SiteChrome><Navbar /></SiteChrome>
           <main style={{ flex: 1 }}>
             <Routes>
               <Route path="/" element={<Home />} />
+              <Route path="/play" element={<KidHome />} />
+              <Route path="/play/letters" element={<KidLetters />} />
+              <Route path="/play/letters/:letterNo" element={<KidLetter />} />
+              <Route path="/play/letters/stage/:stageNo/test" element={<KidStageTest />} />
+              <Route path="/play/together" element={<KidTogether />} />
+              <Route path="/play/stickers" element={<KidStickers />} />
+              <Route path="/play/islam" element={<KidIslam />} />
+              <Route path="/play/islam/:stageNo" element={<KidIslamStage />} />
+              <Route path="/play/quran" element={<KidQuran />} />
+              <Route path="/play/quran/:orderIndex" element={<KidQuranUnit />} />
               <Route path="/how-it-works" element={<HowItWorks />} />
               <Route path="/pricing" element={<Pricing />} />
               <Route path="/checkout" element={<CheckoutStatus />} />
@@ -88,25 +132,11 @@ export default function PublicSite() {
                   content. */}
               <Route path="/lessons" element={<LessonHub />} />
               <Route path="/lessons/curriculum" element={<ArabicCurriculumHub />} />
-              <Route path="/lessons/quran" element={<QuranPillarHub />} />
-              <Route
-                path="/lessons/quran/unit/:orderIndex"
-                element={
-                  <ProtectedRoute>
-                    <QuranUnit />
-                  </ProtectedRoute>
-                }
-              />
-              <Route path="/lessons/letters" element={<LetterLoopHub />} />
-              <Route path="/lessons/letters/stage/:stageNo" element={<LetterStage />} />
-              <Route
-                path="/lessons/letters/stage/:stageNo/test"
-                element={
-                  <ProtectedRoute>
-                    <LetterStageTest />
-                  </ProtectedRoute>
-                }
-              />
+              <Route path="/lessons/quran" element={<Navigate to="/play/quran" replace />} />
+              <Route path="/lessons/quran/unit/:orderIndex" element={<MovedTo to="/play/quran/:orderIndex" />} />
+              <Route path="/lessons/letters" element={<Navigate to="/play/letters" replace />} />
+              <Route path="/lessons/letters/stage/:stageNo" element={<Navigate to="/play/letters" replace />} />
+              <Route path="/lessons/letters/stage/:stageNo/test" element={<MovedTo to="/play/letters/stage/:stageNo/test" />} />
               <Route
                 path="/lessons/letters/stage/:stageNo/print/:kind"
                 element={
@@ -115,23 +145,10 @@ export default function PublicSite() {
                   </ProtectedRoute>
                 }
               />
-              <Route
-                path="/lessons/letters/:letterNo"
-                element={
-                  <ProtectedRoute>
-                    <LetterLoop />
-                  </ProtectedRoute>
-                }
-              />
-              <Route path="/lessons/practical" element={<PracticalLifeHub />} />
-              <Route
-                path="/lessons/practical/stage/:stageNo"
-                element={
-                  <ProtectedRoute>
-                    <PracticalStage />
-                  </ProtectedRoute>
-                }
-              />
+              <Route path="/lessons/letters/:letterNo" element={<MovedTo to="/play/letters/:letterNo" />} />
+              {/* Islamic topics and letters moved to the Design B play screens. */}
+              <Route path="/lessons/practical" element={<Navigate to="/play/islam" replace />} />
+              <Route path="/lessons/practical/stage/:stageNo" element={<MovedTo to="/play/islam/:stageNo" />} />
               {/* Dev-only (dead-code-eliminated from production builds): the
                   same pages without the login wall, fed by the local content
                   fixture, for previewing before the DB migration has run. */}
@@ -139,6 +156,7 @@ export default function PublicSite() {
               {import.meta.env.DEV && <Route path="/dev/stage/:stageNo/test" element={<LetterStageTest />} />}
               {import.meta.env.DEV && <Route path="/dev/stage/:stageNo/print/:kind" element={<LetterStagePrint />} />}
               {import.meta.env.DEV && <Route path="/dev/practical/stage/:stageNo" element={<PracticalStage />} />}
+              {import.meta.env.DEV && <Route path="/dev/play-report" element={<div className="container" style={{ padding: '48px 0' }}><PlayReport childId={null} /></div>} />}
               <Route path="/lessons/coming-soon/:pillarKey" element={<ComingSoonPillar />} />
               <Route
                 path="/lessons/stage/:stageId"
@@ -217,12 +235,12 @@ export default function PublicSite() {
               <Route path="*" element={<NotFound />} />
             </Routes>
           </main>
-          <Footer />
+          <SiteChrome><Footer /></SiteChrome>
           <AddToHomeScreen />
           <SessionPacingReminder />
-        </div>
       </ActiveChildProvider>
       </LanguageProvider>
     </AuthProvider>
+    </SiteFrame>
   );
 }

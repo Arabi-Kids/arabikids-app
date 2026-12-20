@@ -9,8 +9,17 @@ import SpeechBubble from './characters/SpeechBubble.jsx';
  * until they find it, then Hudi says "Mashallah, you found it!". Never a failure
  * state. `audio` is the useAudio() object; `ids` are the clip ids and `text` the
  * matching on-screen lines ({ ask, wrong, ok }). */
-export default function FindLetterGame({ target, others, picture, word, audio, ids, text, onWin }) {
-  const tiles = useMemo(() => shuffled([target, ...shuffled(others).slice(0, 5)]), [target, others]);
+export default function FindLetterGame({ target, others, picture, word, audio, ids, text, onWin, variant }) {
+  // variant 'toybox': Design B kid look (ink outlines, candy feedback colours).
+  const toy = variant === 'toybox';
+  const C = toy
+    ? { base: '#2b2340', ok: '#2bb673', bad: '#ff8a3d', shadow: '0 5px 0 #2b2340', okBg: '#d9f7e6', badBg: '#ffe6d5' }
+    : { base: 'var(--color-blue)', ok: 'var(--color-green)', bad: 'var(--color-orange)', shadow: '0 3px 0 var(--color-blue-dark)', okBg: 'rgba(26,122,74,0.1)', badBg: 'rgba(232,130,60,0.1)' };
+  // Keyed on ids, not array identity: a parent re-render (e.g. an audio status change after a
+  // wrong tap) must not reshuffle the tiles under the child's finger.
+  const othersKey = others.map((o) => o.id).join(',');
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const tiles = useMemo(() => shuffled([target, ...shuffled(others).slice(0, 5)]), [target.id, othersKey]);
   const [wrong, setWrong] = useState(null);
   const [won, setWon] = useState(false);
   const [line, setLine] = useState('ask');
@@ -71,8 +80,8 @@ export default function FindLetterGame({ target, others, picture, word, audio, i
       </div>
       <button
         type="button"
-        className="btn btn-secondary"
-        style={{ marginBottom: 12, padding: '6px 16px' }}
+        className={toy ? 'tb-ghost tb-press tb-hearagain' : 'btn btn-secondary'}
+        style={toy ? undefined : { marginBottom: 12, padding: '6px 16px' }}
         onClick={() => {
           audio.unlock();
           say(won ? 'ok' : 'ask');
@@ -92,12 +101,12 @@ export default function FindLetterGame({ target, others, picture, word, audio, i
               type="button"
               onClick={() => pick(tile)}
               style={{
-                borderRadius: 18,
+                borderRadius: toy ? 22 : 18,
                 padding: '8px 0',
                 cursor: won ? 'default' : 'pointer',
-                border: `3px solid ${won && isTarget ? 'var(--color-green)' : wrong === tile.id ? 'var(--color-orange)' : 'var(--color-blue)'}`,
-                background: won && isTarget ? 'rgba(26,122,74,0.1)' : wrong === tile.id ? 'rgba(232,130,60,0.1)' : '#fff',
-                boxShadow: '0 3px 0 var(--color-blue-dark)',
+                border: `${toy ? 4 : 3}px solid ${won && isTarget ? C.ok : wrong === tile.id ? C.bad : C.base}`,
+                background: won && isTarget ? C.okBg : wrong === tile.id ? C.badBg : '#fff',
+                boxShadow: C.shadow,
                 transform: wrong === tile.id ? 'translateX(3px)' : undefined,
               }}
             >

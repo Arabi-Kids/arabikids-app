@@ -26,7 +26,7 @@ export default function RewardStep({ demonstratorId, friendId, copy, stickerLabe
           <p style={{ margin: '0 0 6px', fontSize: '1.6rem' }}>⭐</p>
           <p style={{ margin: 0, fontWeight: 700 }}>{stickerLabel}</p>
           <div style={{ marginTop: 16 }}>
-            <Link to="/lessons/practical" className="btn btn-primary btn-chunky">{copy.backToHub}</Link>
+            <Link to="/play/islam" className="btn btn-primary btn-chunky">{copy.backToHub}</Link>
           </div>
         </div>
       )}

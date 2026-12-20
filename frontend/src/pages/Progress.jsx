@@ -5,6 +5,7 @@ import { useLanguage } from '../context/LanguageContext.jsx';
 import { getChildProgressSummary } from '../lib/db.js';
 import { BADGE_CATALOG } from '../lib/badges.js';
 import HudMascot from '../components/HudMascot.jsx';
+import PlayReport from '../components/PlayReport.jsx';
 import { StarSparkleIcon } from '../components/Icons.jsx';
 
 const TOTAL_STAGES = 16;
@@ -40,6 +41,8 @@ export default function Progress() {
       <p className="page-subtitle">{t('progress.subtitle')}</p>
 
       {error && <p className="error-text">{error}</p>}
+
+      {activeChild && <PlayReport childId={activeChild.id} />}
 
       {data && (
         <>

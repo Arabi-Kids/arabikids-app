@@ -95,7 +95,7 @@ export default function ArabicCurriculumHub() {
         <Seo {...CURRICULUM_SEO} />
         {header}
         <p className="page-subtitle">{copy.subtitleGuest}</p>
-        <Link to="/lessons/letters" style={{ color: 'var(--color-blue)', fontWeight: 700 }}>{copy.kidsLink} →</Link>
+        <Link to="/play/letters" style={{ color: 'var(--color-blue)', fontWeight: 700 }}>{copy.kidsLink} →</Link>
         {searchBox}
         {error && <p className="error-text">{error}</p>}
         {levels.map((level, levelIndex) => {
@@ -147,7 +147,7 @@ export default function ArabicCurriculumHub() {
       <p className="page-subtitle">
         {(isPaid() ? copy.subtitlePaid : copy.subtitleFree).replace('{name}', activeChild?.name ?? '')}
       </p>
-      <Link to="/lessons/letters" style={{ color: 'var(--color-blue)', fontWeight: 700 }}>{copy.kidsLink} →</Link>
+      <Link to="/play/letters" style={{ color: 'var(--color-blue)', fontWeight: 700 }}>{copy.kidsLink} →</Link>
 
       {searchBox}
 

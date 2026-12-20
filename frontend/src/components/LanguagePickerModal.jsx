@@ -37,6 +37,7 @@ export default function LanguagePickerModal({ onSelect }) {
           width: '100%',
           textAlign: 'center',
           boxShadow: '0 20px 60px rgba(0,0,0,0.3)',
+          border: '3px solid var(--ink, transparent)',
         }}
       >
         <HudMascot pose="hero" size={64} style={{ margin: '0 auto 12px' }} />

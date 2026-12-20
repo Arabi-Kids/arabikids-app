@@ -72,7 +72,7 @@ export default function LessonHub() {
           </div>
           {currentStage.orderIndex === 1 ? (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6, alignItems: 'flex-start' }}>
-              <Link to="/lessons/letters" className="btn btn-primary btn-chunky">
+              <Link to="/play/letters" className="btn btn-primary btn-chunky">
                 {copy.continueLetters} →
               </Link>
               <Link to={`/lessons/stage/${currentStage.id}`} style={{ color: 'var(--color-blue)', fontWeight: 700, fontSize: '0.9rem' }}>
@@ -90,7 +90,7 @@ export default function LessonHub() {
       <div style={{ marginBottom: 28 }}>
         <span className="badge badge-gold" style={{ marginBottom: 10, display: 'inline-block' }}>{copy.featuredTitle}</span>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 20 }}>
-          <Link to="/lessons/letters" className="card card-kid" style={{ '--card-accent': 'var(--color-gold)', display: 'flex', alignItems: 'center', gap: 16 }}>
+          <Link to="/play/letters" className="card card-kid" style={{ '--card-accent': 'var(--color-gold)', display: 'flex', alignItems: 'center', gap: 16 }}>
             <span style={{ flex: '0 0 auto', display: 'flex' }}>
               <CharacterAvatar id="hudi" state="cheer" size={92} />
             </span>
@@ -100,7 +100,7 @@ export default function LessonHub() {
               <span style={{ color: 'var(--color-blue)', fontWeight: 800 }}>{copy.lettersCta} →</span>
             </span>
           </Link>
-          <Link to="/lessons/practical" className="card card-kid" style={{ '--card-accent': 'var(--color-teal)', display: 'flex', alignItems: 'center', gap: 16 }}>
+          <Link to="/play/islam" className="card card-kid" style={{ '--card-accent': 'var(--color-teal)', display: 'flex', alignItems: 'center', gap: 16 }}>
             <span style={{ display: 'flex' }}>
               <CharacterAvatar id="amir" state="idle" size={76} />
               <CharacterAvatar id="nur" state="idle" size={76} style={{ marginInlineStart: -12 }} />

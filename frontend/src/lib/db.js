@@ -1,5 +1,7 @@
 import { supabase } from './supabase.js';
 import { LESSON_COUNT_BADGES, STREAK_BADGES, LEVEL_BADGE_BY_ORDER } from './badges.js';
+import { completeProgress } from './rewards.js';
+import { isFixtureMode } from './content.js';
 
 // All helpers here return camelCase-shaped objects so page components don't
 // deal with snake_case Postgres columns directly.
@@ -318,6 +320,12 @@ export async function getLessonDetail(stageId, orderIndex, language = 'en') {
 }
 
 export async function completeLessonForChild({ childId, lessonId }) {
+  // Stars: the RPC saves the lesson and gives a star the first time.
+  const reward = await completeProgress(childId, 'lesson', lessonId);
+  if (reward) {
+    if (!reward.star || isFixtureMode) return { newBadges: [], reward };
+    return { ...(await updateStreakAndBadges(childId)), reward };
+  }
   const nowIso = new Date().toISOString();
   const { data: existing, error: existingError } = await supabase
     .from('child_lesson_progress')
@@ -452,6 +460,8 @@ export async function getQuranWordConnections(language = 'en') {
  * stage-advancement machinery (deliberate scoping: no Hifz tracker/streak
  * integration this pass, see the plan's "explicit scoping call"). */
 export async function completeQuranUnitForChild({ childId, quranUnitId, score = 100 }) {
+  const reward = await completeProgress(childId, 'quran', quranUnitId, score);
+  if (reward) return reward;
   const nowIso = new Date().toISOString();
   const { data: existing, error: existingError } = await supabase
     .from('child_quran_progress')
@@ -473,6 +483,7 @@ export async function completeQuranUnitForChild({ childId, quranUnitId, score = 
     { onConflict: 'child_id,quran_unit_id' }
   );
   if (upsertError) throw new Error(upsertError.message);
+  return { star: false };
 }
 
 // ---------------------------------------------------------------------------
@@ -1032,4 +1043,12 @@ export async function getNotifications(limit = 20) {
     .limit(limit);
   if (error) throw new Error(error.message);
   return data;
+}
+
+/** Qur'an units this child has finished (ids), for the done stars on the play screens. */
+export async function listQuranDoneIds(childId) {
+  if (!childId) return [];
+  const { data, error } = await supabase.from('child_quran_progress').select('quran_unit_id').eq('child_id', childId).not('completed_at', 'is', null);
+  if (error) throw new Error(error.message);
+  return data.map((r) => r.quran_unit_id);
 }

@@ -1,0 +1,403 @@
+/* Site-wide looks for the non-kid pages (the kid screens under /play use
+   toybox.css). PublicSite.jsx puts one of these classes on the page wrapper:
+     .site-new  - parent pages (home, pricing, login, account, ...): the
+                  toy-box look, grown up a little.
+     .site-calm - the Arabic course for older kids and adults: same fonts and
+                  colours, thinner lines, plain cream background.
+   Both work by re-pointing the classic colour variables (so inline styles
+   that use var(--color-blue) etc. follow along) and re-skinning the shared
+   classes (.card, .btn, .badge, ...). */
+
+.site-new,
+.site-calm {
+  --ink: #2b2340;
+  --ink-soft: #6b6480;
+  --c-pink: #ff5c8a;
+  --c-yellow: #ffd23f;
+  --c-yellow-d: #f0a800;
+  --c-violet: #7b61ff;
+  --c-teal: #2ec4b6;
+  --c-green: #7bd651;
+
+  --color-blue: var(--ink);
+  --color-blue-dark: var(--ink);
+  --color-gold: var(--c-violet);
+  --color-gold-light: var(--c-yellow);
+  --color-text: var(--ink);
+  --color-purple: var(--c-violet);
+  --color-teal: var(--c-teal);
+  --color-orange: #ff9f1c;
+  --font-display: 'Fredoka', 'Nunito', system-ui, sans-serif;
+  --accent-1: var(--c-pink);
+
+  color: var(--ink);
+  background: var(--color-bg);
+}
+
+.site-new {
+  --color-bg: #fff8ee;
+  --color-sky: #f3ecff;
+  --line: 3px;
+  --lip: 5px;
+  --round: 24px;
+  --nav-ink: #fff;
+  --nav-accent: var(--c-yellow);
+  --footer-bg: var(--ink);
+}
+
+.site-calm {
+  --color-bg: #f7f4ee;
+  --color-sky: #efeae0;
+  --line: 2px;
+  --lip: 3px;
+  --round: 18px;
+  --nav-ink: var(--ink);
+  --nav-accent: var(--c-violet);
+  --footer-bg: var(--ink);
+}
+
+/* Phone: several pages zero the container's side padding inline; with
+   outlined cards that runs them into the screen edge. */
+@media (max-width: 780px) {
+  .site-new .container,
+  .site-calm .container {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+}
+
+/* ---------- Type ---------- */
+.site-new :is(h1, h2, h3, h4),
+.site-calm :is(h1, h2, h3, h4),
+.site-new .page-title,
+.site-calm .page-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.site-new .page-subtitle,
+.site-calm .page-subtitle {
+  color: var(--ink-soft);
+}
+
+/* ---------- Cards ---------- */
+.site-new :is(.card, .stat-card),
+.site-calm :is(.card, .stat-card) {
+  border: var(--line) solid var(--ink);
+  border-radius: var(--round);
+  box-shadow: 0 var(--lip) 0 var(--ink);
+}
+
+.site-new .card-kid,
+.site-calm .card-kid {
+  border: var(--line) solid var(--ink);
+  border-radius: var(--round);
+  background: color-mix(in srgb, var(--card-accent, var(--c-violet)) 14%, white);
+}
+
+.site-calm .card-kid {
+  background: color-mix(in srgb, var(--card-accent, var(--c-violet)) 7%, white);
+}
+
+/* ---------- Buttons ---------- */
+.site-new .btn,
+.site-calm .btn {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  border: var(--line) solid var(--ink);
+  border-radius: 18px;
+  box-shadow: 0 var(--lip) 0 var(--ink);
+  color: var(--ink);
+  background: #fff;
+}
+
+.site-new .btn:hover,
+.site-calm .btn:hover {
+  transform: translateY(-1px);
+}
+
+.site-new .btn:active,
+.site-calm .btn:active {
+  transform: translateY(var(--lip));
+  box-shadow: 0 0 0 var(--ink);
+}
+
+.site-new .btn-primary,
+.site-calm .btn-primary {
+  background: var(--c-yellow);
+  color: var(--ink);
+  box-shadow: 0 var(--lip) 0 var(--ink), inset 0 -5px 0 var(--c-yellow-d);
+}
+
+.site-calm .btn-primary {
+  box-shadow: 0 var(--lip) 0 var(--ink);
+}
+
+.site-new .btn-secondary,
+.site-calm .btn-secondary {
+  background: var(--c-violet);
+  color: #fff;
+}
+
+.site-new .btn-chunky,
+.site-new .btn-chunky.btn-outline,
+.site-new .btn-chunky.btn-secondary {
+  border-radius: 20px;
+  font-size: 1.15rem;
+  box-shadow: 0 var(--lip) 0 var(--ink);
+}
+
+.site-new .btn-chunky.btn-primary {
+  box-shadow: 0 var(--lip) 0 var(--ink), inset 0 -5px 0 var(--c-yellow-d);
+}
+
+.site-calm .btn-chunky,
+.site-calm .btn-chunky:is(.btn-primary, .btn-outline, .btn-secondary) {
+  border-radius: 14px;
+  box-shadow: 0 var(--lip) 0 var(--ink);
+}
+
+/* ---------- Badges ---------- */
+.site-new .badge,
+.site-calm .badge {
+  border: 2px solid var(--ink);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+
+.site-new .badge-free,
+.site-calm .badge-free { background: #d7f5c6; }
+.site-new .badge-locked,
+.site-calm .badge-locked { background: #ffe9a8; }
+.site-new .badge-gold,
+.site-calm .badge-gold { background: var(--c-pink); color: #fff; }
+.site-new .badge-teal,
+.site-calm .badge-teal { background: var(--c-teal); color: #fff; }
+.site-new .badge-purple,
+.site-calm .badge-purple { background: var(--c-violet); color: #fff; }
+.site-new .badge-orange,
+.site-calm .badge-orange { background: #ff9f1c; color: var(--ink); }
+
+/* ---------- Forms & tables ---------- */
+.site-new .form-group label,
+.site-calm .form-group label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.site-new .form-group :is(input, select),
+.site-calm .form-group :is(input, select) {
+  border: var(--line) solid var(--ink);
+  border-radius: 14px;
+}
+
+.site-new .form-group :is(input, select):focus,
+.site-calm .form-group :is(input, select):focus {
+  border-color: var(--c-violet);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-violet) 25%, transparent);
+}
+
+.site-new .table th,
+.site-calm .table th {
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.site-new .faq-item summary,
+.site-calm .faq-item summary {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ---------- Navbar ---------- */
+.site-new .navbar-header {
+  background: linear-gradient(90deg, #8f6bff, #b06bff);
+  box-shadow: none;
+  border-bottom: 3px solid var(--ink);
+}
+
+.site-calm .navbar-header {
+  background: #fff;
+  box-shadow: none;
+  border-bottom: 2px solid var(--ink);
+}
+
+.site-new .navbar-header select option {
+  color: var(--ink);
+}
+
+.site-new .navbar-toggle,
+.site-calm .navbar-toggle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #fff;
+  border: var(--line) solid var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+  color: var(--ink);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.site-new .navbar-links a:not(.btn),
+.site-calm .navbar-links a:not(.btn) {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.site-new .navbar-links a:not(.btn) {
+  color: #fff;
+}
+
+.site-new .navbar-links .btn,
+.site-calm .navbar-links .btn {
+  padding: 8px 18px;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 780px) {
+  .site-new .navbar-toggle,
+  .site-calm .navbar-toggle {
+    display: grid;
+    place-items: center;
+  }
+
+  .site-new .navbar-links,
+  .site-calm .navbar-links {
+    top: 75px;
+    margin: 0 12px;
+    border: var(--line) solid var(--ink);
+    border-radius: 20px;
+    box-shadow: 0 var(--lip) 0 var(--ink);
+  }
+
+  .site-new .navbar-links a:not(.btn) {
+    color: var(--ink);
+  }
+
+  .site-new .navbar-links .btn,
+  .site-calm .navbar-links .btn {
+    justify-content: center;
+    margin-top: 8px;
+  }
+}
+
+/* ---------- Home ---------- */
+.site-new .hero-section {
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.16) 2px, transparent 2.5px) 0 0 / 22px 22px,
+    linear-gradient(180deg, #8f6bff 0%, #c86bff 55%, #ff8ac0 100%);
+  border-radius: 0 0 40px 40px;
+  border-bottom: 3px solid var(--ink);
+  padding-top: 40px;
+}
+
+.site-new .hero-star-field,
+.site-new .hero-arch {
+  display: none;
+}
+
+.site-new .hero-kicker {
+  background: #fff;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.85rem;
+}
+
+.site-new .hero-h1 {
+  color: #fff;
+  text-shadow: 0 3px 0 rgba(43, 35, 64, 0.45);
+  font-weight: 700;
+}
+
+.site-new .hero-h1-accent {
+  color: var(--c-yellow);
+}
+
+.site-new .hero-sub {
+  color: #fff;
+  font-weight: 600;
+}
+
+.site-new .hero-animation-step {
+  border: 3px solid var(--ink);
+  box-shadow: 0 5px 0 var(--ink);
+}
+
+/* Numbers strip under the hero -> four candy tiles */
+.site-new .home-trust {
+  background: transparent !important;
+  padding: 24px 0 4px !important;
+}
+
+.site-new .home-trust .container {
+  grid-template-columns: 1fr 1fr !important;
+  gap: 12px !important;
+}
+
+.site-new .home-trust .container > div {
+  border: 3px solid var(--ink);
+  border-radius: 22px;
+  box-shadow: 0 5px 0 var(--ink);
+  padding: 12px 6px;
+  background: var(--c-pink);
+}
+
+.site-new .home-trust .container > div:nth-child(2) { background: var(--c-teal); }
+.site-new .home-trust .container > div:nth-child(3) { background: var(--c-violet); }
+.site-new .home-trust .container > div:nth-child(4) { background: #ffb020; }
+
+.site-new .home-trust .container > div > div {
+  color: #fff !important;
+  font-family: var(--font-display);
+}
+
+.site-new .home-trust .container > div > div:first-child {
+  font-size: 1.6rem !important;
+  font-weight: 700 !important;
+  text-shadow: 0 2px 0 rgba(43, 35, 64, 0.35);
+}
+
+@media (min-width: 781px) {
+  .site-new .home-trust .container {
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+}
+
+.site-new .home-cta {
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.16) 2px, transparent 2.5px) 0 0 / 22px 22px,
+    linear-gradient(135deg, #8f6bff, #ff8ac0) !important;
+  border: 3px solid var(--ink);
+  border-radius: 32px;
+  box-shadow: 0 6px 0 var(--ink);
+  margin: 24px 16px 0;
+}
+
+.site-new .home-cta h2 {
+  color: #fff;
+  text-shadow: 0 3px 0 rgba(43, 35, 64, 0.4);
+}
+
+/* Cards whose accent is the old brand blue would tint grey now that blue
+   maps to ink - give them violet instead (headings stay ink, see above). */
+.site-new .card-kid,
+.site-calm .card-kid {
+  --color-blue: var(--c-violet);
+}
