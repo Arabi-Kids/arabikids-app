@@ -54,7 +54,12 @@ export default function CharacterIntro({ characterId = 'hudi', lines, vars, seen
 
   const character = CHARACTERS[characterId];
 
+  const timerRef = useRef(null);
+
+  // Done speaking: report it once, then let the child tap again to hear it again.
   function finish() {
+    clearTimeout(timerRef.current);
+    setPhase('ready');
     if (finished.current) return;
     finished.current = true;
     onDone?.();
@@ -63,21 +68,24 @@ export default function CharacterIntro({ characterId = 'hudi', lines, vars, seen
   function handleStart() {
     playTap();
     audio.unlock();
-    if (seen || !line) {
+    if (!line) {
       finish();
       return;
     }
+    // Always speak on tap (also when the intro was seen before - a silent
+    // Start button reads as broken sound).
     setPhase('speaking');
     const words = text.split(/\s+/).filter(Boolean).length;
     // Fallback timer so the intro always completes even with no clip.
     const fallbackMs = Math.max(2200, words * 420 + 600);
-    const timer = setTimeout(finish, fallbackMs);
+    clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(finish, fallbackMs);
     if (audioId) {
       audio.play(audioId, {
         fallbackText: text,
         onEnd: () => {
-          clearTimeout(timer);
-          setTimeout(finish, 350);
+          clearTimeout(timerRef.current);
+          timerRef.current = setTimeout(finish, 350);
         },
       });
     }
