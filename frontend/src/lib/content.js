@@ -169,6 +169,13 @@ export async function markIntroSeen(childId, introId) {
 /** id -> { fileUrl, timings, status }. Non-admins only ever receive approved
  * rows (RLS); an admin also receives pending ones, flagged by `status` so the
  * player can badge them as preview-only. */
+// Bump when clips are replaced under the same file name, so phones that
+// cached the old file (the domain keeps files 4h) fetch the new one.
+const AUDIO_VERSION = '2026-12-20';
+function withAudioVersion(url) {
+  return url && url.startsWith('/audio/') ? `${url}?v=${AUDIO_VERSION}` : url;
+}
+
 export async function getAudioManifest() {
   if (isFixtureMode) {
     // Locally generated clips (see vite.config.js devAudioLibrary), shown as pending/preview.
@@ -199,7 +206,7 @@ export async function getAudioManifest() {
   const map = new Map();
   for (const r of rows) {
     if (r.status === 'rejected') continue;
-    map.set(r.id, { fileUrl: r.file_url, timings: r.timings_json, status: r.status, text: r.script_text });
+    map.set(r.id, { fileUrl: withAudioVersion(r.file_url), timings: r.timings_json, status: r.status, text: r.script_text });
   }
   return map;
 }
