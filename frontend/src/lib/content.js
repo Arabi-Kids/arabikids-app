@@ -188,7 +188,7 @@ export async function getAudioManifest() {
   for (let from = 0; ; from += PAGE) {
     const { data, error } = await supabase
       .from('audio_assets')
-      .select('id, file_url, timings_json, status')
+      .select('id, file_url, timings_json, status, script_text')
       .not('file_url', 'is', null)
       .order('id')
       .range(from, from + PAGE - 1);
@@ -199,7 +199,7 @@ export async function getAudioManifest() {
   const map = new Map();
   for (const r of rows) {
     if (r.status === 'rejected') continue;
-    map.set(r.id, { fileUrl: r.file_url, timings: r.timings_json, status: r.status });
+    map.set(r.id, { fileUrl: r.file_url, timings: r.timings_json, status: r.status, text: r.script_text });
   }
   return map;
 }

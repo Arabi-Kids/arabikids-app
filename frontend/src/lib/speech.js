@@ -1,3 +1,7 @@
+import { findClipIdByText, loadManifest, playClip, unlockAudio } from './audioManager.js';
+
+// Load the recorded-clip list early so the first tap can use it.
+if (typeof window !== 'undefined') loadManifest();
 // Two-tier Arabic audio, prioritised by whichever actually sounds more
 // authentically Arabic: the device's own native Arabic voice (Web Speech
 // API) when one is installed - free, on-device, and a real Arabic speaker's
@@ -91,6 +95,16 @@ export function speakSmart(text, { rate = 0.8, onStart, onEnd } = {}) {
   if (currentAudio) {
     currentAudio.pause();
     currentAudio = null;
+  }
+
+  // 1st choice: our approved recording of this exact text (same voice as the
+  // kids' area). speakSmart is always called from a tap, so unlocking is fine.
+  const clipId = findClipIdByText(text);
+  if (clipId) {
+    if (isSpeechSupported()) window.speechSynthesis.cancel();
+    unlockAudio();
+    playClip(clipId, { onStart, onEnd });
+    return;
   }
 
   if (getArabicVoice()) {

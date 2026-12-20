@@ -18,3 +18,8 @@
 
 /admin-manifest.webmanifest
   Cache-Control: no-cache
+
+# Sound files can be replaced under the same name (new voices) - always
+# check for a newer copy instead of keeping an old one for hours.
+/audio/*
+  Cache-Control: public, max-age=0, must-revalidate
