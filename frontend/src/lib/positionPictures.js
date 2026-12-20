@@ -1,7 +1,6 @@
 // Pictures for the "where does the letter sit" words (beginning / middle / end).
 // `art` = one of the animated drawings in components/animals; `avatar` = a character.
-// The one word without a picture is the knife (P22 middle): nothing sharp is shown
-// to small children, so it gets a soft neutral tile with the English meaning.
+// Every word has a picture (the knife for Kaf's middle was swapped for مَكْتَب, desk).
 // Key: "<position id>.<beg|mid|end>", e.g. "P02.mid".
 export const POSITION_PICTURES = {
   'P01.beg': { art: 'lion' }, 'P01.mid': { art: 'door' }, 'P01.end': { art: 'stick' },
@@ -25,7 +24,7 @@ export const POSITION_PICTURES = {
   'P19.beg': { art: 'gazelle' }, 'P19.mid': { art: 'mule' }, 'P19.end': { art: 'brain' },
   'P20.beg': { art: 'elephant' }, 'P20.mid': { art: 'lock' }, 'P20.end': { art: 'cave' },
   'P21.beg': { art: 'monkey' }, 'P21.mid': { art: 'cow' }, 'P21.end': { art: 'road' },
-  'P22.beg': { art: 'dog' }, 'P22.mid': null, 'P22.end': { art: 'fish' },
+  'P22.beg': { art: 'dog' }, 'P22.mid': { art: 'desk' }, 'P22.end': { art: 'fish' },
   'P23.beg': { art: 'lemon' }, 'P23.mid': { art: 'pen' }, 'P23.end': { art: 'camel' },
   'P24.beg': { art: 'banana' }, 'P24.mid': { art: 'ant' }, 'P24.end': { art: 'knowledge' },
   'P25.beg': { art: 'bee' }, 'P25.mid': { art: 'garden' }, 'P25.end': { art: 'eye' },
