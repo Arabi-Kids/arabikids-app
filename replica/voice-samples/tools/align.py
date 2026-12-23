@@ -45,14 +45,15 @@ for k in range(1, len(ids)):
     # the window from end of k-1's last word to start of k's first word
     lo, hi = W[first[k]-1][1] - 0.05, W[first[k]][0] + 0.25
     cand = [(min(e,hi)-max(s,lo), s, e) for s, e in sil if e > lo and s < hi]
-    if cand: _, s, e = max(cand); c = (max(s,lo)+min(e,hi))/2
+    if cand:
+        big = max(cand)[0]; _, s, e = max([x for x in cand if x[0] >= 0.6*big], key=lambda x: x[1]); c = (max(s,lo)+min(e,hi))/2
     else: c = (W[last[k-1]][1] + W[first[k]][0]) / 2; print("no silence at", ids[k])
     cuts.append(c)
 cuts.append(dur)
 # repair: runs of clips whose length doesn't fit their text get re-cut at the best silences
 L = [len(t) for t in texts]
 rate_ = sorted((cuts[k+1]-cuts[k])/L[k] for k in range(len(ids)))[len(ids)//2]
-badk = [k for k in range(len(ids)) if not 0.7 < (cuts[k+1]-cuts[k])/L[k]/rate_ < 1.45]
+badk = [] if __import__("os").environ.get("NOREPAIR") else [k for k in range(len(ids)) if not 0.7 < (cuts[k+1]-cuts[k])/L[k]/rate_ < 1.45]
 k = 0
 while k < len(ids):
     if k not in badk: k += 1; continue
