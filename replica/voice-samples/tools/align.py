@@ -33,6 +33,12 @@ while i > 0 and j > 0:
     elif p == 1: i -= 1
     else: j -= 1
 bad = [ids[k] for k in range(len(ids)) if first[k] is None]
+if bad and os.environ.get("ALLOWMISS"):
+    for k in range(len(ids)):
+        if first[k] is None:
+            p = last[k-1] if k else 0; n = next(first[q] for q in range(k+1, len(ids)) if first[q] is not None)
+            first[k] = last[k] = (p + n) // 2
+    print("FILLED:", bad, file=sys.stderr); bad = []
 if bad: print("NO MATCH:", bad); sys.exit(1)
 for k in range(1, len(ids)):
     if first[k] <= last[k-1]: print("OVERLAP", ids[k-1], ids[k]); sys.exit(1)
@@ -43,7 +49,7 @@ cuts = [0.0]
 for k in range(1, len(ids)):
     # gap = between last recognised word of k-1 and first of k; but whisper also drops words, so take
     # the window from end of k-1's last word to start of k's first word
-    lo, hi = W[first[k]-1][1] - 0.05, W[first[k]][0] + 0.25
+    lo, hi = W[first[k]-1][1] - 0.05, W[first[k]][0] + 0.05
     cand = [(min(e,hi)-max(s,lo), s, e) for s, e in sil if e > lo and s < hi]
     if cand:
         big = max(cand)[0]; _, s, e = max([x for x in cand if x[0] >= 0.6*big], key=lambda x: x[1]); c = (max(s,lo)+min(e,hi))/2
@@ -66,6 +72,8 @@ while k < len(ids):
         cand = [(e-s, (s+e)/2) for s, e in sil if abs((s+e)/2-exp) < win and e-s > 0.15]
         if cand: cuts[q+1] = max(cand)[1]
     print("re-cut", ids[k0], "..", ids[j0]); k = j0 + 1
+for kv in filter(None, os.environ.get("CUTFIX","").split(",")):
+    kk, tt = kv.split("="); cuts[int(kk)] = float(tt)
 os.makedirs(outdir, exist_ok=True)
 for k, i in enumerate(ids):
     a, b = cuts[k], cuts[k+1]
