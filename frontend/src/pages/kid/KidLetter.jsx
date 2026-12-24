@@ -63,8 +63,11 @@ const COPY = {
 const STOP_COLORS = ['var(--tb-pink)', 'var(--tb-sky)', 'var(--tb-green)', 'var(--tb-gold)', 'var(--tb-violet)', 'var(--tb-orange)', 'var(--tb-teal)'];
 
 function meaningOf(d, language) {
-  if (language === 'ar') return arabicWords(d.main_word).join(' / ');
-  return language === 'ms' ? d.malay : d.english;
+  if (language === 'ar') return arabicWords(d.main_word).join(' · ');
+  // "lion (rabbit)" -> "lion · rabbit" (Alif has two picture words);
+  // any other note in brackets, e.g. "hoopoe (our mascot)", is dropped.
+  const twoWords = arabicWords(d.main_word).length > 1;
+  return (language === 'ms' ? d.malay : d.english || '').replace(/\s*\((.+)\)\s*$/, twoWords ? ' · $1' : '');
 }
 // "أَسَد (lion)" -> "lion"
 function gloss(cell) {
@@ -249,9 +252,15 @@ export default function KidLetter() {
   const glyph = primaryGlyph(d.letter);
   const name = language === 'ar' ? d.name_ar : d.name_say;
   const wordAr = firstWord(d.main_word);
+  const wordShown = arabicWords(d.main_word).join(' · ');
   const meaning = meaningOf(d, language);
-  const art = LETTER_ART[letterId]?.[0];
-  const picture = hasArt(art) ? <AnimalArt name={art} size={120} /> : <span className="tb-emoji">{LETTER_PICTURE_EMOJI[letterId] ?? '❔'}</span>;
+  const arts = (LETTER_ART[letterId] ?? []).filter(hasArt);
+  const art = arts[0];
+  // Alif has two words (lion, rabbit): show a picture for each.
+  const artRow = (size) => (arts.length > 1
+    ? <span className="tb-art-row">{arts.map((a) => <AnimalArt key={a} name={a} size={size} />)}</span>
+    : <AnimalArt name={art} size={size} />);
+  const picture = art ? artRow(arts.length > 1 ? 72 : 120) : <span className="tb-emoji">{LETTER_PICTURE_EMOJI[letterId] ?? '❔'}</span>;
   const findTexts = findLetterTexts(d);
   const song = letterSongUrl(n, language);
   const sentence = sentencePattern(d);
@@ -360,7 +369,7 @@ export default function KidLetter() {
             <p className="tb-help tb-help-sm">{c.tapLetter}</p>
             <button type="button" className="tb-pic tb-press" onClick={() => hear(`${letterId}.word.ar`, wordAr)}>
               {picture}
-              <span className="tb-picwords"><span lang="ar" dir="rtl">{wordAr}</span><small>{meaning}</small></span>
+              <span className="tb-picwords"><span lang="ar" dir="rtl" className={wordShown !== wordAr ? 'tb-two' : undefined}>{wordShown.split(' · ').map((w) => <span key={w}>{w}</span>)}</span><small>{meaning}</small></span>
               <span className="tb-hear is-static"><SpeakerIcon /></span>
             </button>
           </>
@@ -385,7 +394,7 @@ export default function KidLetter() {
           <>
             <div className={`tb-pic tb-pic-center${chanting ? ' is-bouncing' : ''}`}>
               {picture}
-              <span className="tb-picwords"><span lang="ar" dir="rtl">{wordAr}</span><small>{meaning}</small></span>
+              <span className="tb-picwords"><span lang="ar" dir="rtl" className={wordShown !== wordAr ? 'tb-two' : undefined}>{wordShown.split(' · ').map((w) => <span key={w}>{w}</span>)}</span><small>{meaning}</small></span>
             </div>
             <div className="tb-canvas tb-chantbox">
               <CharacterAvatar id="hudi" state={chanting ? 'talk' : 'idle'} size={72} />
@@ -447,7 +456,7 @@ export default function KidLetter() {
             <p className="tb-help">{c.sayHelp}</p>
             <button type="button" className="tb-pic tb-press" onClick={() => hear(`${letterId}.word.ar`, wordAr)}>
               {picture}
-              <span className="tb-picwords"><span lang="ar" dir="rtl">{wordAr}</span><small>{meaning}</small></span>
+              <span className="tb-picwords"><span lang="ar" dir="rtl" className={wordShown !== wordAr ? 'tb-two' : undefined}>{wordShown.split(' · ').map((w) => <span key={w}>{w}</span>)}</span><small>{meaning}</small></span>
               <span className="tb-hear is-static"><SpeakerIcon /></span>
             </button>
             <div className="tb-canvas tb-block"><PronunciationCheck text={wordAr} showListen={false} /></div>
@@ -459,8 +468,8 @@ export default function KidLetter() {
             <FindLetterGame
               target={{ id: letterId, glyph }}
               others={pool}
-              picture={hasArt(art) ? <AnimalArt name={art} size={80} /> : LETTER_PICTURE_EMOJI[letterId] ?? '❔'}
-              word={wordAr}
+              picture={art ? artRow(arts.length > 1 ? 60 : 80) : LETTER_PICTURE_EMOJI[letterId] ?? '❔'}
+              word={wordShown}
               audio={audio}
               ids={{ ask: `FIND.${letterId}.ask.${voiceLang}`, wrong: `FIND.${letterId}.wrong.${voiceLang}`, ok: `FIND.ok.${voiceLang}` }}
               text={{ ask: findTexts.ask[voiceLang], wrong: findTexts.wrong[voiceLang], ok: FIND_OK_TEXT[voiceLang], hearAgain: c.hearAgain, comingSoon: '' }}
