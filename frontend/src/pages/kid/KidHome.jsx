@@ -9,6 +9,7 @@ import { useAuth } from '../../context/AuthContext.jsx';
 import { useLanguage } from '../../context/LanguageContext.jsx';
 import { stageOfLetter, stageOpen } from '../../lib/letterStages.js';
 import { primaryGlyph } from '../../lib/contentHelpers.js';
+import { withAudioVersion } from '../../lib/content.js';
 import { speakInLanguage } from '../../lib/speech.js';
 import { playTap } from '../../lib/sounds.js';
 import { buildFeed, ageInYears } from '../../lib/kidFeed.js';
@@ -31,7 +32,24 @@ const FEED = {
 const FEED_COLORS = { practice: 'var(--tb-orange)', new: 'var(--tb-pink)', replay: 'var(--tb-sky)', song: 'var(--tb-purple)', islam: 'var(--tb-green)' };
 const FEED_MIN = { practice: 1, new: 8, replay: 1, song: 2, islam: 3 };
 
-function Hear({ text, lang }) {
+// Recorded label clips (Hudi's voice) in public/audio/lesson/home.<key>.<lang>.mp3;
+// falls back to the device voice if a clip is missing or can't play.
+let labelAudio = null;
+function sayLabel(clip, text, lang, { onStart, onEnd } = {}) {
+  if (!clip) return speakInLanguage(text, lang, { onStart, onEnd });
+  try { labelAudio?.pause(); window.speechSynthesis?.cancel(); } catch { /* ignore */ }
+  const a = new Audio(withAudioVersion(`/audio/lesson/home.${clip}.${lang}.mp3`));
+  labelAudio = a;
+  let fellBack = false;
+  const fallback = () => { if (fellBack) return; fellBack = true; speakInLanguage(text, lang, { onStart, onEnd }); };
+  a.onplaying = () => onStart?.();
+  a.onended = () => onEnd?.();
+  a.onerror = fallback;
+  a.play().catch(fallback);
+  return true;
+}
+
+function Hear({ text, lang, clip }) {
   const [on, setOn] = useState(false);
   return (
     <button
@@ -41,7 +59,7 @@ function Hear({ text, lang }) {
       onClick={(e) => {
         e.preventDefault();
         e.stopPropagation();
-        speakInLanguage(text, lang, { onStart: () => setOn(true), onEnd: () => setOn(false) });
+        sayLabel(clip, text, lang, { onStart: () => setOn(true), onEnd: () => setOn(false) });
       }}
     >
       <SpeakerIcon />
@@ -118,7 +136,7 @@ export default function KidHome() {
         {tiles.map((t) => {
           const body = (
             <>
-              <Hear text={t.label} lang={language} />
+              <Hear text={t.label} lang={language} clip={t.key} />
               {!t.to && <span className="tb-soon">{c.soon}</span>}
               <span className="tb-glyph">{t.glyph}</span>
               <span className="tb-label">{t.label}</span>
