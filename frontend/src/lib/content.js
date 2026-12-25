@@ -171,8 +171,8 @@ export async function markIntroSeen(childId, introId) {
  * player can badge them as preview-only. */
 // Bump when clips are replaced under the same file name, so phones that
 // cached the old file (the domain keeps files 4h) fetch the new one.
-const AUDIO_VERSION = '2026-12-24b';
-function withAudioVersion(url) {
+const AUDIO_VERSION = '2026-12-25a';
+export function withAudioVersion(url) {
   return url && url.startsWith('/audio/') ? `${url}?v=${AUDIO_VERSION}` : url;
 }
 
