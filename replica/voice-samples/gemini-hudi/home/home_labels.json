@@ -1,0 +1,53 @@
+{
+ "en": {
+  "play": "Play",
+  "sing": "Sing",
+  "together": "Together",
+  "learn": "Islam",
+  "quran": "Qur'an",
+  "soon": "Soon",
+  "playWith": "Play with Hudi",
+  "today": "Today's games",
+  "practice": "Practice",
+  "new": "New",
+  "find": "Find",
+  "trace": "Trace",
+  "sounds": "Sounds",
+  "song": "Song",
+  "islam": "Wudu and prayer"
+ },
+ "ms": {
+  "play": "Main",
+  "sing": "Nyanyi",
+  "together": "Bersama",
+  "learn": "Islam",
+  "quran": "Al-Quran",
+  "soon": "Nanti",
+  "playWith": "Main dengan Hudi",
+  "today": "Permainan hari ini",
+  "practice": "Latihan",
+  "new": "Baharu",
+  "find": "Cari",
+  "trace": "Surih",
+  "sounds": "Bunyi",
+  "song": "Lagu",
+  "islam": "Wuduk dan solat"
+ },
+ "ar": {
+  "play": "اِلْعَبْ",
+  "sing": "غَنِّ",
+  "together": "مَعًا",
+  "learn": "الْإِسْلَام",
+  "quran": "الْقُرْآن",
+  "soon": "قَرِيبًا",
+  "playWith": "اِلْعَبْ مَعَ هُدْهُد",
+  "today": "أَلْعَابُ الْيَوْم",
+  "practice": "تَدْرِيب",
+  "new": "جَدِيد",
+  "find": "اِبْحَثْ",
+  "trace": "اُرْسُمْ",
+  "sounds": "الْحَرَكَات",
+  "song": "أُنْشُودَة",
+  "islam": "الْوُضُوءُ وَالصَّلَاة"
+ }
+}
