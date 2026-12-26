@@ -1,8 +1,9 @@
 # Status
 
-Last updated: 2026-12-25
+Last updated: 2026-12-26
 
 ## Done recently
+- 2026-12-26 Amir/Nur voice samples (waiting for owner pick): 3 Gemini voices each reading the same hello + wudu lines in English and Arabic, in `replica/voice-samples/amir-nur-samples/` (Amir: A1 Achird, A2 Sadachbia, A3 Fenrir; Nur: N1 Leda, N2 Laomedeia, N3 Achernar). Listening page "Amir and Nur voices": https://claude.ai/artifact/7rBFiXZJMw4BM9BiFU8KAu . 6 requests. Next after the pick: record all Wudu/prayer/Islam lines, go live batch by batch.
 - 2026-12-25 voices, batch 6 (LIVE): home screen labels in Hudi's voice (en/ms/ar, 15 labels each = 45 clips in `replica/voice-samples/gemini-hudi/home/`, texts in home_labels.json). The 5 home tile speaker buttons now play these clips (`KidHome.jsx` sayLabel; falls back to the device voice if a clip is missing); the other labels are recorded for later. `withAudioVersion` exported from content.js; AUDIO_VERSION 2026-12-25a. 4 requests (3 + 1 Wudu re-take; the checker hears "wudu" as "voodoo" even in old approved clips, so first take kept). Next: offer Amir/Nur voice samples for Wudu/prayer.
 - 2026-12-24 LIVE: voices PR https://github.com/Arabi-Kids/arabikids-app/pull/5 merged (Hudi 675, letter clips, vowels). Then PR https://github.com/Arabi-Kids/arabikids-app/pull/6 merged: Alif lion + rabbit pictures/words, Kaf middle word desk (picture + new clip), `supabase/swap_knife_for_desk.sql` applied to live DB (checked). AUDIO_VERSION 2026-12-24b. Owner: small content fixes and finished voice batches can go live without asking first; keep asking for bigger or risky changes.
 - 2026-12-24 voices going live (owner: "push the ready ones, then batch by batch"): PR https://github.com/Arabi-Kids/arabikids-app/pull/5 (branch claude/voices-live-1798110916, from main, audio only) swaps in all 675 Hudi clips, 167 Arabic letter clips (desk word P22.mid left out until the knife-to-desk SQL goes live) and the 84 vowel sounds; AUDIO_VERSION -> 2026-12-24a. Same file names, no DB change. Alif lion/rabbit picture fix still NOT live (needs owner OK). From now on each finished, checked voice batch goes live the same way.
