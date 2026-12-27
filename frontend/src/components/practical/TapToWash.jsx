@@ -4,11 +4,7 @@ import { playTap, playSuccess } from '../../lib/sounds.js';
 import { localized } from '../../lib/contentHelpers.js';
 import { WuduIcon, DropIcon, CheckIcon } from './shared.jsx';
 
-// Washes per part (the pack: repeat 3 times, right before left). WD-07 (wipe
-// the head) is a single wipe here: the pack flags its repetition wording for
-// the reviewer, so the game does not assert a count for it.
-const REPS = { 'WD-07': 1 };
-const DEFAULT_REPS = 3;
+import { washReps } from '../../lib/wuduReps.js';
 
 /** Each body part glows in turn; tap it to "wash" with water drops. Tapping
  * out of order gently shakes and keeps the order (never negative). */
@@ -20,7 +16,7 @@ export default function TapToWash({ parts, demonstratorId, language, copy, onDon
   const finished = index >= parts.length;
 
   function repsFor(part) {
-    return REPS[part.id] ?? DEFAULT_REPS;
+    return washReps(part.id) || 1;
   }
 
   function handleTap(part, i) {
