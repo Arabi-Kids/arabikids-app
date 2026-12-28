@@ -134,6 +134,7 @@ export default function KidIslamStage() {
   }
 
   const { demonstrator, friend } = demonstratorIds(chosen ? { demonstrator: chosen } : activeChild);
+  audio.setVoice(demonstrator);
 
   if (reward && showPack && reward.pack) {
     return (

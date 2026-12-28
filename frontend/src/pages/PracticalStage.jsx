@@ -127,6 +127,7 @@ export default function PracticalStage() {
 
   const needsPick = activeChild && !activeChild.demonstrator && !chosen;
   const { demonstrator, friend } = demonstratorIds(chosen ? { demonstrator: chosen } : activeChild);
+  audio.setVoice(demonstrator);
   const ageYears = activeChild ? ageFromDob(activeChild.dateOfBirth) : null;
   const isDraft = items.some((i) => i.reviewStatus && i.reviewStatus !== 'approved');
 
