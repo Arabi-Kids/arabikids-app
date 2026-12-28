@@ -5,6 +5,8 @@ import TapToWash from './TapToWash.jsx';
 import OrderPuzzle from './OrderPuzzle.jsx';
 import RewardStep from './RewardStep.jsx';
 import { ArabicHearCard, AudioStatus, WuduIcon } from './shared.jsx';
+import { WuduMotion } from '../icons/MotionArt.jsx';
+import { washReps, timesLabel } from '../../lib/wuduReps.js';
 import { localized, plain, minAgeFromBand, titleOf, meaningOf } from '../../lib/contentHelpers.js';
 import { playTap } from '../../lib/sounds.js';
 import { CHARACTERS, characterName } from '../../lib/characters.config.js';
@@ -128,10 +130,17 @@ export default function WuduFlow({
                 }}
               >
                 <span style={{ fontWeight: 900, color: 'var(--color-blue)', minWidth: 22 }}>{i + 1}</span>
-                <WuduIcon id={s.id} size={38} />
+                <span style={{ display: 'inline-flex', width: 68, justifyContent: 'center', flexShrink: 0 }}>
+                  {washReps(s.id) ? <WuduMotion id={s.id} size={64} /> : <WuduIcon id={s.id} size={48} />}
+                </span>
                 <span style={{ flex: 1 }}>
                   <span style={{ display: 'block', fontWeight: 800 }}>{titleOf(s, language)}</span>
                   <span style={{ display: 'block', fontSize: '0.9rem', color: '#4b5a6a' }}>{localized(s, language)}</span>
+                  {washReps(s.id) > 1 && (
+                    <span style={{ display: 'inline-block', marginTop: 6, marginRight: 6, padding: '2px 10px', borderRadius: 999, background: 'var(--color-blue)', color: '#fff', fontWeight: 800, fontSize: '0.85rem' }}>
+                      {timesLabel(washReps(s.id), lang)}
+                    </span>
+                  )}
                   {showLabels && s.data.shafii_status && (
                     <span className="badge badge-teal" style={{ marginTop: 6, display: 'inline-block' }}>
                       {plain(s.data.shafii_status)}
