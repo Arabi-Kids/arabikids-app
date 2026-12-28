@@ -237,3 +237,8 @@ export function SceneIcon({ id, size = 64 }) {
   if (!art) return null;
   return <Frame size={size} label={SCENE_BY_DUA[id]}>{art}</Frame>;
 }
+
+/** The raw wudu step art (for the animated version in MotionArt.jsx). */
+export function wuduArt(id) {
+  return WUDU[id] ?? null;
+}

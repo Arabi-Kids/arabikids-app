@@ -3,6 +3,7 @@ import CharacterIntro from '../characters/CharacterIntro.jsx';
 import LessonStepper from '../LessonStepper.jsx';
 import RewardStep from './RewardStep.jsx';
 import { ArabicHearCard, AudioStatus } from './shared.jsx';
+import { PrayerMotion } from '../icons/MotionArt.jsx';
 import { localized, plain, kidText, titleOf, meaningOf } from '../../lib/contentHelpers.js';
 import { playTap } from '../../lib/sounds.js';
 import { playReciterAudio, verseRefFor } from '../../lib/quranAudio.js';
@@ -105,6 +106,9 @@ export default function BrowseFlow({ stageNo, items, hostLines, demonstratorId, 
                 style={{ display: 'flex', gap: 12, alignItems: 'center', padding: '12px 14px', borderRadius: 14, border: '2px solid var(--color-teal)', background: 'rgba(26,158,138,0.07)', cursor: 'pointer', textAlign: 'left' }}
               >
                 <span style={{ fontWeight: 900, color: 'var(--color-teal-dark)' }}>{i + 1}</span>
+                <span style={{ flexShrink: 0 }}>
+                  <PrayerMotion id={m.id} size={84} />
+                </span>
                 <span style={{ flex: 1 }}>
                   <span className="arabic-text" dir="rtl" style={{ display: 'block', fontSize: '1.2rem' }}>{m.data.arabic}</span>
                   <span style={{ fontWeight: 700 }}>{localized(m, language)}</span>
