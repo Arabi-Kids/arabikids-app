@@ -14,8 +14,12 @@ import { speakInLanguage } from '../lib/speech.js';
  *
  *  `status` is what the UI should render as a small badge:
  *  null | 'coming-soon' | 'preview' | 'tts-preview'. */
-export default function useAudio() {
+export default function useAudio({ voice } = {}) {
   const { isAdmin } = useAuth();
+  // Lessons read by the child's own guide: with voice 'amir', 'WD-04.ar'
+  // plays 'WD-04.amir.ar' when that clip exists, else the shared clip.
+  const voiceRef = useRef(voice);
+  voiceRef.current = voice;
   const [ready, setReady] = useState(false);
   const [status, setStatus] = useState(null);
   const timer = useRef(null);
@@ -41,7 +45,10 @@ export default function useAudio() {
   const has = useCallback((audioId) => !!getClip(audioId), [ready]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const play = useCallback(
-    (audioId, { fallbackText, onStart, onEnd, rate } = {}) => {
+    (requestedId, { fallbackText, onStart, onEnd, rate } = {}) => {
+      const v = voiceRef.current;
+      const voiced = v && /^[^.]+\.(ar|en|ms)$/.test(requestedId) ? requestedId.replace(/\.(ar|en|ms)$/, `.${v}.$1`) : null;
+      const audioId = voiced && getClip(voiced) ? voiced : requestedId;
       const result = playClip(audioId, { onStart, onEnd, rate });
       if (result === 'played') {
         flash(null);
@@ -67,5 +74,9 @@ export default function useAudio() {
     [flash, isAdmin]
   );
 
-  return { ready, has, play, stop: stopClip, unlock: unlockAudio, isUnlocked, status };
+  const setVoice = useCallback((v) => {
+    voiceRef.current = v;
+  }, []);
+
+  return { ready, has, play, stop: stopClip, unlock: unlockAudio, isUnlocked, status, setVoice };
 }
