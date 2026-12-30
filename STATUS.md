@@ -1,8 +1,9 @@
 # Status
 
-Last updated: 2026-12-28
+Last updated: 2026-12-30
 
 ## Done recently
+- 2026-12-30 Marketing skills (coreyhaines31/marketingskills) reinstalled to the latest version: files now live in `.agents/skills/`, with `.claude/skills/` linking to them.
 - 2026-12-28 voices, batch 8: all lesson lines (wudu, movements, duas, eating manners; 139 per voice) recorded in Amir's and Nur's voices (en/ms/ar) = 277 clips in `replica/voice-samples/gemini-lessons/` (Amir Arabic EM-04 left out: mispronounced, the old clip plays instead). The app plays the child's own guide's clip (`<id>.<amir|nur>.<lang>`) when it exists, else the shared one (`useAudio` setVoice). LIVE (PR 10); 277 audio_assets rows added (rows only, no schema change).
 - 2026-12-28 Wudu + Movements pictures (LIVE, PR 9): wudu steps page now shows "3 times" on each wash step and a looping animated picture (hand washing the part, with 1-2-3 counter dots); prayer movements page shows a looping animated kid figure for each movement (takbir, qiyam, ruku, i'tidal, sujud, sitting, tashahhud; salam seen from behind). New `components/icons/MotionArt.jsx`, shared count in `lib/wuduReps.js`.
 - 2026-12-27 voices, batch 7 (LIVE): all Amir (Achird) and Nur (Leda) lines, 36 each per language en/ms/ar = 216 clips in `replica/voice-samples/gemini-amir-nur/`, swapped into the app (same file names). 6 requests. Fixes from the same recordings: Malay/Arabic Amir "welcome back" line for stage 8 re-cut (Gemini repeated a block); identical "Bismillah, watch me" lines reused where a take doubled a word. Soft spot: Malay Amir stage-8 "welcome back" says "Saya sudah sedia" (name may be missing). Next: owner to pick the voice for the Islam narration lines (WD/MV/DU/EM, ~139 clips).
