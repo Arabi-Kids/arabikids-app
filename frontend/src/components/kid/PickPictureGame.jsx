@@ -13,7 +13,7 @@ function Pic({ item }) {
   return <span className="tb-emoji tb-emoji-sm">{item.emoji}</span>;
 }
 
-export default function PickPictureGame({ target, others, prompt, onWin }) {
+export default function PickPictureGame({ target, others, prompt, onWin, audio }) {
   // Only pictures that are real (art or emoji) and differ from the target's.
   const tiles = useMemo(
     () => shuffled([target, ...shuffled(others.filter((o) => (hasArt(o.art) || o.emoji !== '❔') && o.art !== target.art)).slice(0, 2)]),
@@ -26,6 +26,11 @@ export default function PickPictureGame({ target, others, prompt, onWin }) {
 
   function pick(t) {
     if (won) return;
+    // Each picture says its word when tapped (the letter's picture-word clip).
+    if (audio?.has?.(`${t.id}.word.ar`)) {
+      audio.unlock?.();
+      audio.play(`${t.id}.word.ar`);
+    }
     if (t.id === target.id) {
       playSuccess();
       setWon(true);
