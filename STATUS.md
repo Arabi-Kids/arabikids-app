@@ -3,8 +3,9 @@
 Last updated: 2027-01-02
 
 ## Done recently
-- 2027-01-02 Stage test listening questions (LIVE): the test now rotates 4 kinds - find the letter, pick the picture, hear the letter's name and pick it, hear ba/bi/bu and pick the vowel (`components/kid/ListenPickGame.jsx`). Tapping a picture in "pick the picture" now says its word. Falls back to "find" if a clip is missing.
-- 2027-01-02 Owner decisions: free daily limit = 5 activities a day (build it); letters 7-28 stay locked until Stage 1 is passed; move everyone to the new pages (old classic letter pages should give stars / redirect).
+- 2027-01-02 Free daily limit built: free families get 5 activities a day (opening a letter or an Islam topic; reopening the same one that day is free), then a friendly come-back-tomorrow screen with a grown-ups link to pricing (`lib/dailyLimit.js`, `components/kid/DailyLimitScreen.jsx`, uses the existing live `start_activity` function). PR 12 with the listening questions, preview passed, waiting for merge.
+- 2027-01-02 Stage test listening questions (PR 12): the test now rotates 4 kinds - find the letter, pick the picture, hear the letter's name and pick it, hear ba/bi/bu and pick the vowel (`components/kid/ListenPickGame.jsx`). Tapping a picture in "pick the picture" now says its word. Falls back to "find" if a clip is missing.
+- 2027-01-02 Owner decisions: free daily limit = 5 activities a day (build it); letters 7-28 stay locked until Stage 1 is passed; move everyone to the new pages - already done: old letter, Islam and Qur'an pages redirect to the new ones.
 - 2026-12-30 Marketing skills (coreyhaines31/marketingskills) reinstalled to the latest version: files now live in `.agents/skills/`, with `.claude/skills/` linking to them.
 - 2026-12-28 voices, batch 8: all lesson lines (wudu, movements, duas, eating manners; 139 per voice) recorded in Amir's and Nur's voices (en/ms/ar) = 277 clips in `replica/voice-samples/gemini-lessons/` (Amir Arabic EM-04 redone 2026-12-31). The app plays the child's own guide's clip (`<id>.<amir|nur>.<lang>`) when it exists, else the shared one (`useAudio` setVoice). LIVE (PR 10); 277 audio_assets rows added (rows only, no schema change).
 - 2026-12-28 Wudu + Movements pictures (LIVE, PR 9): wudu steps page now shows "3 times" on each wash step and a looping animated picture (hand washing the part, with 1-2-3 counter dots); prayer movements page shows a looping animated kid figure for each movement (takbir, qiyam, ruku, i'tidal, sujud, sitting, tashahhud; salam seen from behind). New `components/icons/MotionArt.jsx`, shared count in `lib/wuduReps.js`.
@@ -61,11 +62,9 @@ Last updated: 2027-01-02
 
 ## Next
 - Next: the vertical slice (Letters World + stars + sticker packs).
-- Build the free daily limit: 5 activities a day for free users (owner OK 2027-01-02).
 - Delete the two "Test" announcement rows (ids 26 and 27) from the admin send history.
 - Delete `PUSH-KEY-paste-then-delete.txt` from the project folder. It holds a private key and is not committed.
 - Native speaker check of the new Arabic and Malay stage text.
-- Move everyone to the new kid pages (owner OK 2027-01-02).
 - Paused: SEO phases 1 and 2. Needs the GA4 Measurement ID and Jimmy's go-ahead.
 
 ## Decisions
