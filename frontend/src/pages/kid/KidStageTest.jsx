@@ -10,6 +10,7 @@ import FindLetterGame from '../../components/FindLetterGame.jsx';
 import Confetti from '../../components/Confetti.jsx';
 import { StarIcon } from '../../components/kid/KidIcons.jsx';
 import PickPictureGame from '../../components/kid/PickPictureGame.jsx';
+import ListenPickGame from '../../components/kid/ListenPickGame.jsx';
 import SongPlaylist from '../../components/kid/SongPlaylist.jsx';
 import { updateMissed } from '../../lib/missedLetters.js';
 import { letterSongUrl } from '../../lib/letterSongs.js';
@@ -27,9 +28,9 @@ import '../../styles/toybox.css';
 const BACK = { en: 'Back', ms: 'Kembali', ar: 'رجوع' };
 const HEAR = { en: 'Hear Hudi again', ms: 'Dengar Hudi lagi', ar: 'اسمع هُدهُد مرة أخرى' };
 const X = {
-  en: { pick: 'Which picture starts with this letter?', practiceMissed: 'Practise the missed letters', practicing: 'Practice: no score, just play!', ready: "I'm ready! Take the test", songs: 'Sing the stage songs', stop: 'Stop' },
-  ms: { pick: 'Gambar mana bermula dengan huruf ini?', practiceMissed: 'Latih huruf yang terlepas', practicing: 'Latihan: tiada markah, main saja!', ready: 'Saya sedia! Ambil ujian', songs: 'Nyanyi lagu peringkat', stop: 'Henti' },
-  ar: { pick: 'أيّ صورة تبدأ بهذا الحرف؟', practiceMissed: 'تدرّب على الحروف الفائتة', practicing: 'تدريب: بلا درجات، فقط العب!', ready: 'أنا مستعد! ابدأ الاختبار', songs: 'غنِّ أناشيد المرحلة', stop: 'إيقاف' },
+  en: { hearName: 'Listen! Which letter is it?', hearVowel: 'Listen! Which sound is it?', pick: 'Which picture starts with this letter?', practiceMissed: 'Practise the missed letters', practicing: 'Practice: no score, just play!', ready: "I'm ready! Take the test", songs: 'Sing the stage songs', stop: 'Stop' },
+  ms: { hearName: 'Dengar! Huruf yang mana?', hearVowel: 'Dengar! Bunyi yang mana?', pick: 'Gambar mana bermula dengan huruf ini?', practiceMissed: 'Latih huruf yang terlepas', practicing: 'Latihan: tiada markah, main saja!', ready: 'Saya sedia! Ambil ujian', songs: 'Nyanyi lagu peringkat', stop: 'Henti' },
+  ar: { hearName: 'استمع! أيّ حرف هذا؟', hearVowel: 'استمع! أيّ صوت هذا؟', pick: 'أيّ صورة تبدأ بهذا الحرف؟', practiceMissed: 'تدرّب على الحروف الفائتة', practicing: 'تدريب: بلا درجات، فقط العب!', ready: 'أنا مستعد! ابدأ الاختبار', songs: 'غنِّ أناشيد المرحلة', stop: 'إيقاف' },
 };
 
 export default function KidStageTest() {
@@ -55,8 +56,16 @@ export default function KidStageTest() {
   // Mixed questions: rounds alternate between "find the letter" and "pick the picture".
   const order = useMemo(() => {
     const pool = practice ? items.filter((i) => practice.includes(i.id)) : items;
-    return shuffled(pool).map((it, i) => ({ ...it, kind: i % 2 === 1 && (hasArt(it.art) || it.emoji !== '❔') ? 'picture' : 'find' }));
-  }, [items, attempt, practice]);
+    // Four kinds take turns: find the letter, pick the picture, hear the
+    // letter's name, hear the short vowel. A kind whose picture or voice clip
+    // is missing falls back to "find".
+    const KINDS = ['find', 'picture', 'name', 'vowel'];
+    return shuffled(pool).map((it, i) => {
+      const kind = KINDS[i % 4];
+      if (kind === 'picture' && !(hasArt(it.art) || it.emoji !== '❔')) return { ...it, kind: 'find' };
+      return { ...it, kind };
+    });
+  }, [items, attempt, practice]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const dir = language === 'ar' ? 'rtl' : 'ltr';
   if (!stage) return <Navigate to="/play/letters" replace />;
@@ -206,13 +215,31 @@ export default function KidStageTest() {
       {practice && <p className="tb-practice">{x.practicing}</p>}
 
       <div className="tb-stage" style={{ '--c': 'var(--tb-violet)' }}>
-        {current.kind === 'picture' ? (
+        {(current.kind === 'name' || current.kind === 'vowel') && audio.has(current.kind === 'name' ? `${current.id}.name.ar` : `${current.id}.fatha.ar`) ? (
+          <div className="tb-canvas tb-block">
+            <ListenPickGame
+              key={`${attempt}-${current.id}-${current.kind}`}
+              mode={current.kind}
+              target={current}
+              others={items.filter((o) => o.id !== current.id)}
+              audio={audio}
+              prompt={current.kind === 'name' ? x.hearName : x.hearVowel}
+              hearLabel={HEAR[language] ?? HEAR.en}
+              onWin={({ mistakes }) => {
+                if (mistakes === 0) firstTryRef.current += 1;
+                setResults((r) => { const c = [...r]; c[idx] = mistakes === 0; return c; });
+                setRoundDone(true);
+              }}
+            />
+          </div>
+        ) : current.kind === 'picture' ? (
           <div className="tb-canvas tb-block">
             <PickPictureGame
               key={`${attempt}-${current.id}-p`}
               target={current}
               others={items.filter((o) => o.id !== current.id)}
               prompt={x.pick}
+              audio={audio}
               onWin={({ mistakes }) => {
               if (mistakes === 0) firstTryRef.current += 1;
               setResults((r) => { const c = [...r]; c[idx] = mistakes === 0; return c; });
