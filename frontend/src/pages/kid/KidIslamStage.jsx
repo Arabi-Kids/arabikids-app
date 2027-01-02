@@ -13,6 +13,8 @@ import AdhkarFlow from '../../components/practical/AdhkarFlow.jsx';
 import DuaFlow from '../../components/practical/DuaFlow.jsx';
 import BrowseFlow from '../../components/practical/BrowseFlow.jsx';
 import { useAuth } from '../../context/AuthContext.jsx';
+import DailyLimitScreen from '../../components/kid/DailyLimitScreen.jsx';
+import { startActivity } from '../../lib/dailyLimit.js';
 import { useActiveChild } from '../../context/ActiveChildContext.jsx';
 import { useLanguage } from '../../context/LanguageContext.jsx';
 import useAudio from '../../hooks/useAudio.js';
@@ -60,6 +62,7 @@ export default function KidIslamStage() {
   const [chosen, setChosen] = useState(null);
   const [reward, setReward] = useState(null); // set when finished
   const [showPack, setShowPack] = useState(false);
+  const [limited, setLimited] = useState(false);
   const [round, setRound] = useState(0); // remounts the flow for "Play again"
   const introId = `practical-stage-${n}`;
 
@@ -72,7 +75,13 @@ export default function KidIslamStage() {
       try {
         const [stageItems, lines] = await Promise.all([getContentItems({ stageNo: n }), getContentItems({ kind: 'host_line' })]);
         if (cancelled) return;
-        setItems(stageItems.filter((i) => i.kind !== 'letter' && i.kind !== 'position'));
+        const topicItems = stageItems.filter((i) => i.kind !== 'letter' && i.kind !== 'position');
+        if (activeChild && !isPaid() && !isAdmin() && topicItems.length && (await startActivity(activeChild.id, topicItems[0].id)) === 'limit') {
+          if (!cancelled) setLimited(true);
+          return;
+        }
+        if (cancelled) return;
+        setItems(topicItems);
         setHostLines(lines.filter((l) => l.data.character === 'practical'));
         if (activeChild) {
           const ids = await listSeenIntroIds(activeChild.id).catch(() => []);
@@ -123,6 +132,7 @@ export default function KidIslamStage() {
   const title = copy.stageNames?.[n] ?? '';
 
   if (loading) return <div className="tb"><div className="tb-loading">…</div></div>;
+  if (limited) return <DailyLimitScreen language={language} top={top('')} backTo="/play/islam" />;
   if (!open) {
     return (
       <div className="tb" dir={dir}>

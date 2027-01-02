@@ -16,6 +16,8 @@ import Confetti from '../../components/Confetti.jsx';
 import { StarIcon, SpeakerIcon, NoteIcon, PlayIcon } from '../../components/kid/KidIcons.jsx';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { useActiveChild } from '../../context/ActiveChildContext.jsx';
+import DailyLimitScreen from '../../components/kid/DailyLimitScreen.jsx';
+import { startActivity } from '../../lib/dailyLimit.js';
 import { useLanguage } from '../../context/LanguageContext.jsx';
 import useAudio from '../../hooks/useAudio.js';
 import {
@@ -127,7 +129,7 @@ export default function KidLetter() {
   const [hostLines, setHostLines] = useState([]);
   const [seen, setSeen] = useState(false);
   const [gateItems, setGateItems] = useState([]);
-  const [state, setState] = useState('loading'); // loading | ok | locked
+  const [state, setState] = useState('loading'); // loading | ok | locked | limit
   const [step, setStep] = useState(0);
   const [found, setFound] = useState(false);
   const [findMistakes, setFindMistakes] = useState(0);
@@ -162,6 +164,11 @@ export default function KidLetter() {
       const b = await getLetterBundle(letterId).catch(() => ({ letter: null }));
       if (cancelled) return;
       if (!b.letter) return setState('locked');
+      if (activeChild && !isPaid() && !isAdmin() && (await startActivity(activeChild.id, letterId)) === 'limit') {
+        if (!cancelled) setState('limit');
+        return;
+      }
+      if (cancelled) return;
       setBundle(b);
       const [all, lines, seenIds, gate] = await Promise.all([
         getContentItems({ kind: 'letter' }).catch(() => []),
@@ -239,6 +246,8 @@ export default function KidLetter() {
   );
 
   if (state === 'loading') return <div className="tb"><div className="tb-loading">{c.loading}</div></div>;
+  if (state === 'limit') return <DailyLimitScreen language={language} top={top('')} />;
+
   if (state === 'locked') {
     return (
       <div className="tb" dir={language === 'ar' ? 'rtl' : 'ltr'}>
