@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import CharacterAvatar from '../characters/CharacterAvatar.jsx';
 import { playTap, playSuccess } from '../../lib/sounds.js';
 import { localized } from '../../lib/contentHelpers.js';
@@ -8,12 +8,28 @@ import { washReps } from '../../lib/wuduReps.js';
 
 /** Each body part glows in turn; tap it to "wash" with water drops. Tapping
  * out of order gently shakes and keeps the order (never negative). */
-export default function TapToWash({ parts, demonstratorId, language, copy, onDone }) {
+export default function TapToWash({ parts, demonstratorId, language, copy, onDone, audio, lang = 'en' }) {
   const [index, setIndex] = useState(0);
   const [taps, setTaps] = useState(0);
   const [shakeId, setShakeId] = useState(null);
   const [cheer, setCheer] = useState(false);
   const finished = index >= parts.length;
+
+  // The child's guide reads the tip, then each part's step as it lights up,
+  // then "All clean!". Silent if a clip is missing (the text is on screen).
+  const said = useRef(-1);
+  function say(id) {
+    const voiced = id.replace(/\.(ar|en|ms)$/, `.${demonstratorId}.$1`);
+    if (audio?.has?.(voiced)) audio.play(voiced);
+    else if (audio?.has?.(id)) audio.play(id);
+  }
+  useEffect(() => {
+    if (said.current === index) return;
+    said.current = index;
+    if (index === 0) say(`wash.help.${lang}`);
+    else if (index >= parts.length) say(`wash.done.${lang}`);
+    else say(`${parts[index].id}.${lang}`);
+  }, [index]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function repsFor(part) {
     return washReps(part.id) || 1;

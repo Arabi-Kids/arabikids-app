@@ -176,7 +176,7 @@ export default function WuduFlow({
         <div className="card">
           <span className="badge badge-teal">{copy.washBadge}</span>
           {lessons['WD-L3'] && <p style={{ margin: '10px 0 14px', color: '#4b5a6a' }}>{localized(lessons['WD-L3'], language)}</p>}
-          <TapToWash parts={washParts} demonstratorId={demonstratorId} language={language} copy={copy} />
+          <TapToWash parts={washParts} demonstratorId={demonstratorId} language={language} copy={copy} audio={audio} lang={lang} />
         </div>
       ),
     });
