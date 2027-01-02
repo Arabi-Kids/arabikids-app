@@ -319,3 +319,5 @@
 .tb-playall svg { width: 24px; height: 24px; }
 .tb-tile:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: auto; min-height: 140px; }
 button.tb-test { width: 100%; font-family: 'Fredoka', sans-serif; }
+.tb-listen-btn { cursor: pointer; color: var(--tb-ink); }
+.tb-listen-tile { font-size: 56px; line-height: 1; font-family: var(--ak-font-arabic); }
