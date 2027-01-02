@@ -63,7 +63,7 @@ Last updated: 2027-01-02
 - Waiting on Jimmy for an example kids app (name, link or screenshots) to model a similar section on. We will build our own version, not copy artwork or text.
 
 ## Next
-- Next: the vertical slice (Letters World + stars + sticker packs).
+- Owner: in Cloudflare, set Browser Cache TTL to "Respect existing headers" (so new voice files show up straight away).
 - Delete the two "Test" announcement rows (ids 26 and 27) from the admin send history.
 - Delete `PUSH-KEY-paste-then-delete.txt` from the project folder. It holds a private key and is not committed.
 - Native speaker check of the new Arabic and Malay stage text.
