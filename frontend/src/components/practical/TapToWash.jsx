@@ -18,15 +18,16 @@ export default function TapToWash({ parts, demonstratorId, language, copy, onDon
   // The child's guide reads the tip, then each part's step as it lights up,
   // then "All clean!". Silent if a clip is missing (the text is on screen).
   const said = useRef(-1);
-  function say(id) {
+  function say(id, then) {
     const voiced = id.replace(/\.(ar|en|ms)$/, `.${demonstratorId}.$1`);
-    if (audio?.has?.(voiced)) audio.play(voiced);
-    else if (audio?.has?.(id)) audio.play(id);
+    const clip = audio?.has?.(voiced) ? voiced : audio?.has?.(id) ? id : null;
+    if (clip) audio.play(clip, { onEnd: then });
+    else then?.();
   }
   useEffect(() => {
     if (said.current === index) return;
     said.current = index;
-    if (index === 0) say(`wash.help.${lang}`);
+    if (index === 0) say(`wash.help.${lang}`, () => { if (said.current === 0 && parts[0]) say(`${parts[0].id}.${lang}`); });
     else if (index >= parts.length) say(`wash.done.${lang}`);
     else say(`${parts[index].id}.${lang}`);
   }, [index]); // eslint-disable-line react-hooks/exhaustive-deps
